@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RD Rental - Acta de Despacho</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        rd: {
+                            red: '#CC0000',
+                            dark: '#111111',
+                            bg: '#f3f1ec',
+                            surface: '#F7F5F0',
+                            border: '#e5e2dc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f3f1ec;
+            color: #111111;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Condition Button Base & Active States */
+        .cond-btn {
+            background-color: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
+            color: #1E293B;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .cond-btn:hover {
+            background-color: #F1F5F9;
+            border-color: #94A3B8;
+        }
+        .cond-btn:active {
+            transform: scale(0.92);
+        }
+        .cond-btn.active-ok {
+            background-color: #10B981;
+            border-color: #10B981;
+            color: #FFFFFF;
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.35);
+        }
+        .cond-btn.active-obs {
+            background-color: #DC2626;
+            border-color: #DC2626;
+            color: #FFFFFF;
+            box-shadow: 0 2px 4px rgba(220, 38, 38, 0.35);
+        }
+        .cond-btn.active-test {
+            background-color: #D97706;
+            border-color: #D97706;
+            color: #FFFFFF;
+            box-shadow: 0 2px 4px rgba(217, 119, 6, 0.35);
+        }
+        .cond-btn.active-rep {
+            background-color: #EA580C;
+            border-color: #EA580C;
+            color: #FFFFFF;
+            box-shadow: 0 2px 4px rgba(234, 88, 12, 0.35);
+        }
+        .cond-btn.active-na {
+            background-color: #64748B;
+            border-color: #64748B;
+            color: #FFFFFF;
+            box-shadow: 0 2px 4px rgba(100, 116, 139, 0.35);
+        }
+        /* Signature canvas touch handling */
+        .sig-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== VIEW LOGIN: INICIO DE SESIÓN ==================== -->
+    <div id="view-login" class="flex-1 flex flex-col lg:flex-row min-h-screen w-full bg-white">
+        <!-- Left Panel: Machinery Visual -->
+        <div class="hidden lg:block lg:w-[58%] xl:w-[60%] relative bg-[#2b2620] overflow-hidden">
+            <img
+                src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/1200x900/2b2620/ffffff?text=RD+RENTAL+EQUIPOS';"
+                alt="Flota de equipos RD Rental"
+                class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15"></div>
+            <div class="absolute bottom-8 left-8 right-8 text-white">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/80">Confianza, Compromiso y Calidad</p>
+                <h2 class="text-2xl xl:text-3xl font-extrabold uppercase tracking-tight mt-1 drop-shadow">
+                    Alquiler de Maquinaria y Equipos
+                </h2>
+            </div>
+        </div>
+
+        <!-- Right Panel: Login Form -->
+        <div class="w-full lg:w-[42%] xl:w-[40%] flex flex-col min-h-screen bg-white">
+            <!-- Top Red Brand Bar -->
+            <div class="bg-[#CC0000] px-6 sm:px-10 py-3.5 flex items-center shadow-sm">
+                <div class="inline-flex items-center gap-1 bg-white rounded px-2.5 py-1 font-extrabold text-sm tracking-tight shadow-sm">
+                    <span class="text-[#CC0000]">RD</span>
+                    <span class="bg-[#525252] text-white px-2 py-0.5 rounded-sm text-xs">RENTAL</span>
+                </div>
+            </div>
+
+            <!-- Centered Form Area -->
+            <div class="flex-1 flex flex-col justify-center px-6 sm:px-12 lg:px-14 py-10 max-w-xl w-full mx-auto">
+                <div class="mb-7">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#111111]">
+                        INICIAR SESIÓN
+                    </h1>
+                    <p class="text-sm text-gray-600 mt-1.5">
+                        Ingresa tu Usuario y Contraseña para ingresar a la Intranet
+                    </p>
+                </div>
+
+                <form id="login-form" onsubmit="handleLogin(event)" novalidate class="space-y-5">
+                    <div>
+                        <label for="login-user" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                            Usuario
+                        </label>
+                        <input
+                            type="text"
+                            id="login-user"
+                            placeholder=""
+                            autocomplete="username"
+                            oninput="document.getElementById('login-user-error').classList.add('hidden'); this.classList.remove('border-[#CC0000]', 'ring-1', 'ring-[#CC0000]');"
+                            class="w-full bg-white border border-gray-300 rounded px-3.5 py-3 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111] transition"
+                        >
+                        <p id="login-user-error" class="hidden text-xs font-semibold text-[#CC0000] mt-1.5">
+                            Ingresa tu usuario.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label for="login-pass" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                            Contraseña
+                        </label>
+                        <div class="relative">
+                            <input
+                                type="password"
+                                id="login-pass"
+                                placeholder=""
+                                autocomplete="current-password"
+                                oninput="document.getElementById('login-pass-error').classList.add('hidden'); this.classList.remove('border-[#CC0000]', 'ring-1', 'ring-[#CC0000]');"
+                                class="w-full bg-white border border-gray-300 rounded pl-3.5 pr-11 py-3 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111] transition"
+                            >
+                            <button
+                                type="button"
+                                onclick="togglePasswordVisibility()"
+                                title="Mostrar u ocultar contraseña"
+                                class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#111111] transition"
+                            >
+                                <i id="login-pass-icon" data-lucide="eye" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <p id="login-pass-error" class="hidden text-xs font-semibold text-[#CC0000] mt-1.5">
+                            Ingresa tu contraseña.
+                        </p>
+                    </div>
+
+                    <div class="pt-3">
+                        <button
+                            type="submit"
+                            class="w-full bg-[#111111] hover:bg-black text-white text-sm font-bold uppercase tracking-wider py-3.5 rounded shadow-sm active:scale-[0.99] transition"
+                        >
+                            INGRESAR
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW MENU: SELECCIÓN DE MÓDULO ==================== -->
+    <div id="view-main-menu" class="hidden flex-1 flex-col min-h-screen bg-rd-bg">
+        <!-- Top Brand Header -->
+        <header class="bg-[#CC0000] text-white px-4 py-3 sm:px-6 lg:px-8 shadow-sm">
+            <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white rounded px-2.5 py-1 flex items-center gap-1 font-extrabold text-sm tracking-tight shadow-sm">
+                        <span class="text-[#CC0000]">RD</span>
+                        <span class="bg-[#525252] text-white px-1.5 py-0.5 rounded-sm text-xs">RENTAL</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 text-xs sm:text-sm font-semibold tracking-wide">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                        <span class="uppercase" id="menu-header-user-name">FERNANDO PALENCIA LEAL</span>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="handleLogout()"
+                        title="Cerrar sesión"
+                        class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-2.5 py-1 rounded transition"
+                    >
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Salir</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Centered 2-Option Module Menu -->
+        <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex flex-col justify-center">
+            <div class="text-center mb-10">
+                <h1 class="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#111111]">
+                    SELECCIONE UN MÓDULO
+                </h1>
+                <p class="text-sm text-gray-600 mt-2">
+                    Elija el tipo de acta que desea gestionar
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Option 1: ACTA DE DESPACHO -->
+                <button
+                    type="button"
+                    onclick="openOrdersSection('despacho')"
+                    class="group bg-white border-2 border-rd-border hover:border-[#CC0000] rounded-xl p-8 text-left shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between min-h-[210px] active:scale-[0.99]"
+                >
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-red-50 group-hover:bg-[#CC0000] text-[#CC0000] group-hover:text-white flex items-center justify-center transition-colors mb-5">
+                            <i data-lucide="truck" class="w-7 h-7"></i>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-[#111111] group-hover:text-[#CC0000] transition-colors">
+                            ACTA DE DESPACHO
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1.5">
+                            Pedidos de alquiler pendientes por despachar
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                        <span id="menu-count-despacho" class="text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-red-100 text-red-700">
+                            0 pendientes
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold uppercase text-[#111111] group-hover:text-[#CC0000] transition">
+                            <span>Ingresar</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Option 2: ACTA DE RECEPCIÓN -->
+                <button
+                    type="button"
+                    onclick="openOrdersSection('recepcion')"
+                    class="group bg-white border-2 border-rd-border hover:border-[#111111] rounded-xl p-8 text-left shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between min-h-[210px] active:scale-[0.99]"
+                >
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-slate-100 group-hover:bg-[#111111] text-[#111111] group-hover:text-white flex items-center justify-center transition-colors mb-5">
+                            <i data-lucide="package-check" class="w-7 h-7"></i>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-[#111111]">
+                            ACTA DE RECEPCIÓN
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1.5">
+                            Pedidos despachados para generar su acta de recepción
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                        <span id="menu-count-recepcion" class="text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded bg-[#dcfce7] text-[#166534]">
+                            0 por recepcionar
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold uppercase text-[#111111] transition">
+                            <span>Ingresar</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                        </span>
+                    </div>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== VIEW 0: PEDIDOS DE ALQUILER POR DESPACHAR (MENÚ PRINCIPAL) ==================== -->
+    <div id="view-orders-list" class="hidden flex-1 flex-col min-h-screen">
+        <!-- Top Brand Header -->
+        <header class="bg-[#CC0000] text-white px-4 py-3 sm:px-6 lg:px-8 shadow-sm">
+            <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white rounded px-2.5 py-1 flex items-center gap-1 font-extrabold text-sm tracking-tight shadow-sm">
+                        <span class="text-[#CC0000]">RD</span>
+                        <span class="bg-[#525252] text-white px-1.5 py-0.5 rounded-sm text-xs">RENTAL</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 text-xs sm:text-sm font-semibold tracking-wide">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                        <span class="uppercase" id="header-user-name">FERNANDO PALENCIA LEAL</span>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="handleLogout()"
+                        title="Cerrar sesión"
+                        class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-2.5 py-1 rounded transition"
+                    >
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Salir</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Orders Content -->
+        <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5">
+            <!-- Back to Module Menu Button -->
+            <div>
+                <button type="button" onclick="returnToMainMenu()"
+                    class="inline-flex items-center gap-2 bg-white border border-rd-border hover:bg-gray-50 text-[#111111] text-xs font-semibold px-3.5 py-2 rounded-md shadow-xs transition">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Volver al menú</span>
+                </button>
+            </div>
+
+            <!-- Title & Search Row -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b-2 border-[#111111]">
+                <div>
+                    <h1 id="orders-view-title" class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#111111] leading-tight">
+                        PEDIDOS DE ALQUILER<br class="hidden sm:inline"> POR DESPACHAR
+                    </h1>
+                    <p id="orders-view-subtitle" class="text-xs sm:text-sm text-gray-600 mt-1">
+                        Lista de pedidos
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <div class="relative flex-1 sm:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input
+                            type="text"
+                            id="search-orders"
+                            oninput="renderOrdersTable()"
+                            placeholder="Buscar..."
+                            class="w-full bg-white border border-rd-border rounded-md pl-9 pr-3 py-2 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111]"
+                        >
+                    </div>
+                    <button type="button" onclick="showToast('Mostrando todos los pedidos de alquiler', 'info')"
+                        title="Filtrar"
+                        class="bg-white border border-rd-border hover:bg-gray-50 text-gray-600 p-2 rounded-md transition">
+                        <i data-lucide="filter" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Orders Table Card -->
+            <section class="bg-white border border-rd-border rounded-lg overflow-hidden shadow-xs">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[780px]">
+                        <thead>
+                            <tr class="bg-[#ece9e2] text-[11px] font-bold uppercase tracking-wider text-gray-600 border-b border-rd-border">
+                                <th class="py-3 px-4">Nro. Pedido</th>
+                                <th class="py-3 px-4">Fecha de Pedido</th>
+                                <th class="py-3 px-4">Cliente</th>
+                                <th class="py-3 px-4">Obra</th>
+                                <th class="py-3 px-4">Estado</th>
+                                <th class="py-3 px-4 text-right">Cantidad de Equipos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody" class="divide-y divide-gray-200 text-xs sm:text-sm">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Pagination Footer -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-semibold pt-2">
+                <button type="button" disabled class="px-3 py-1.5 bg-white border border-rd-border rounded text-gray-400 cursor-not-allowed">
+                    Atrás
+                </button>
+                <button type="button" class="w-8 h-8 bg-[#111111] text-white rounded font-bold">
+                    1
+                </button>
+                <button type="button" disabled class="px-3 py-1.5 bg-white border border-rd-border rounded text-gray-400 cursor-not-allowed">
+                    Siguiente
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== VIEW A: EQUIPOS POR DESPACHAR ==================== -->
+    <div id="view-equipment-list" class="hidden flex-1 flex-col min-h-screen">
+        <!-- Top Brand Header -->
+        <header class="bg-[#CC0000] text-white px-4 py-3 sm:px-6 lg:px-8 shadow-sm">
+            <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white rounded px-2.5 py-1 flex items-center gap-1 font-extrabold text-sm tracking-tight shadow-sm">
+                        <span class="text-[#CC0000]">RD</span>
+                        <span class="bg-[#525252] text-white px-1.5 py-0.5 rounded-sm text-xs">RENTAL</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wide">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                    <span class="uppercase">FERNANDO PALENCIA LEAL</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Menu Content -->
+        <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5">
+            <!-- Back Button -->
+            <div>
+                <button type="button" onclick="returnToOrdersList()"
+                    class="inline-flex items-center gap-2 bg-white border border-rd-border hover:bg-gray-50 text-[#111111] text-xs font-semibold px-3.5 py-2 rounded-md shadow-xs transition">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Volver a Pedidos</span>
+                </button>
+            </div>
+
+            <!-- Title & Search Row -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b-2 border-[#111111]">
+                <div>
+                    <h1 id="equipment-view-title" class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#111111]">
+                        EQUIPOS POR DESPACHAR
+                    </h1>
+                    <p id="equipment-view-subtitle" class="text-xs sm:text-sm text-gray-600 mt-1">
+                        Detalle del pedido de alquiler para el cliente y obra seleccionados
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <div class="relative flex-1 sm:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input
+                            type="text"
+                            id="search-equipment"
+                            oninput="renderEquipmentTable()"
+                            placeholder="Buscar equipo..."
+                            class="w-full bg-white border border-rd-border rounded-md pl-9 pr-3 py-2 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111]"
+                        >
+                    </div>
+                    <button type="button" onclick="showToast('Mostrando todos los equipos del pedido', 'info')"
+                        title="Filtrar"
+                        class="bg-white border border-rd-border hover:bg-gray-50 text-gray-600 p-2 rounded-md transition">
+                        <i data-lucide="filter" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Summary Card -->
+            <section class="bg-white border border-rd-border rounded-lg p-4 sm:p-5 shadow-xs">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-500 font-semibold uppercase">PEDIDO:</span>
+                            <span id="order-summary-id" class="font-extrabold text-[#111111] text-sm sm:text-base">PED-001-0057438</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-gray-500 font-semibold uppercase">FECHA:</span>
+                                <span id="order-summary-fecha" class="font-medium text-[#111111]">03/12/2026</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-gray-500 font-semibold uppercase">ESTADO:</span>
+                                <span id="order-status-pill" class="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-red-100 text-red-700">
+                                    PENDIENTE
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div>
+                            <span class="text-gray-500 font-semibold uppercase">CLIENTE: </span>
+                            <span id="order-summary-cliente" class="font-medium text-[#111111] uppercase">ACVO INGENIERIA Y CONSTRUCCION S.A.C.</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 font-semibold uppercase">OBRA: </span>
+                            <span id="order-summary-obra" class="font-medium text-[#111111] uppercase">MANTENIMIENTO DE PUENTE SUNGARU, PALCAZU, AGUAYTÍA -2026</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Equipment Table Card -->
+            <section class="bg-white border border-rd-border rounded-lg overflow-hidden shadow-xs">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[760px]">
+                        <thead>
+                            <tr class="bg-[#ece9e2] text-[11px] font-bold uppercase tracking-wider text-gray-600 border-b border-rd-border">
+                                <th class="py-3 px-4">Código Equipo</th>
+                                <th class="py-3 px-4">Descripción</th>
+                                <th class="py-3 px-4">Marca</th>
+                                <th class="py-3 px-4">Modelo</th>
+                                <th class="py-3 px-4">Horómetro</th>
+                                <th class="py-3 px-4">Estado</th>
+                                <th class="py-3 px-4 text-right">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="equipment-tbody" class="divide-y divide-gray-200 text-xs sm:text-sm">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Table Footer & Pagination -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <p class="text-xs sm:text-sm text-gray-600 font-medium" id="equipment-count-text">
+                    Mostrando 2 de 2 equipos
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Dynamic Close Order Button (shown only when ALL equipment have ACTA GENERADA) -->
+                    <div id="close-order-container" class="hidden">
+                        <button
+                            type="button"
+                            id="btn-close-order"
+                            onclick="openCloseOrderModal()"
+                            class="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#CC0000] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-md shadow-md active:scale-95 transition"
+                        >
+                            <i data-lucide="package-check" class="w-4 h-4"></i>
+                            <span>Equipos Despachados</span>
+                        </button>
+                    </div>
+                    <!-- Dynamic Receive Order Button (shown only when ALL equipment have ACTA DE RECEPCIÓN) -->
+                    <div id="receive-order-container" class="hidden">
+                        <button
+                            type="button"
+                            id="btn-receive-order"
+                            onclick="openReceiveOrderModal()"
+                            class="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#CC0000] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-md shadow-md active:scale-95 transition"
+                        >
+                            <i data-lucide="package-check" class="w-4 h-4"></i>
+                            <span>Recepcionar equipos</span>
+                        </button>
+                    </div>
+                    <!-- Closed Order Indicator -->
+                    <div id="closed-order-indicator" class="hidden">
+                        <span class="inline-flex items-center gap-1.5 bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-md border border-slate-700">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            <span>Pedido cerrado</span>
+                        </span>
+                    </div>
+                    <!-- Received Order Indicator -->
+                    <div id="received-order-indicator" class="hidden">
+                        <span class="inline-flex items-center gap-1.5 bg-blue-900 text-white text-xs font-bold px-4 py-2 rounded-md border border-blue-800">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                            <span>Pedido recepcionado</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs font-semibold">
+                        <button type="button" disabled class="px-3 py-1.5 bg-white border border-rd-border rounded text-gray-400 cursor-not-allowed">
+                            Atrás
+                        </button>
+                        <button type="button" class="w-8 h-8 bg-[#111111] text-white rounded font-bold">
+                            1
+                        </button>
+                        <button type="button" disabled class="px-3 py-1.5 bg-white border border-rd-border rounded text-gray-400 cursor-not-allowed">
+                            Siguiente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRMAR CIERRE DE PEDIDO ==================== -->
+    <div id="close-order-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[1px] p-4">
+        <div class="bg-white border border-rd-border rounded-xl max-w-md w-full shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-150">
+            <div class="bg-[#111111] text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-[#CC0000]"></i>
+                    <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wide">
+                        Cerrar Pedido de Alquiler
+                    </h3>
+                </div>
+                <button type="button" onclick="closeCloseOrderModal()" class="text-gray-400 hover:text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p class="text-sm sm:text-base text-[#111111] font-medium leading-relaxed text-center">
+                    Confirmar que los equipos del pedido de alquiler han sido despachados correctamente
+                </p>
+                <div class="bg-rd-surface border border-rd-border rounded-md px-4 py-2.5 text-center text-xs text-gray-600">
+                    Pedido: <span id="close-order-modal-id" class="font-extrabold text-[#111111]">PED-001-0057438</span>
+                </div>
+            </div>
+            <div class="bg-rd-surface border-t border-rd-border px-5 py-4 flex flex-col sm:flex-row items-center justify-end gap-2.5">
+                <button
+                    type="button"
+                    onclick="closeCloseOrderModal()"
+                    class="w-full sm:w-auto px-5 py-2.5 border-2 border-[#111111] bg-white text-[#111111] text-xs font-bold uppercase tracking-wider rounded hover:bg-gray-100 transition"
+                >
+                    Cancelar
+                </button>
+                <button
+                    type="button"
+                    onclick="confirmCloseOrder()"
+                    class="w-full sm:w-auto px-5 py-2.5 border-2 border-[#CC0000] bg-[#CC0000] text-white text-xs font-bold uppercase tracking-wider rounded hover:bg-red-700 active:scale-[0.98] transition flex items-center justify-center gap-1.5"
+                >
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span>Confirmar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== MODAL: CONFIRMAR RECEPCIÓN DE EQUIPOS ==================== -->
+    <div id="receive-order-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[1px] p-4">
+        <div class="bg-white border border-rd-border rounded-xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="bg-[#111111] text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="package-check" class="w-5 h-5 text-[#CC0000]"></i>
+                    <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wide">
+                        Recepcionar Equipos
+                    </h3>
+                </div>
+                <button type="button" onclick="closeReceiveOrderModal()" class="text-gray-400 hover:text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p class="text-sm sm:text-base text-[#111111] font-medium leading-relaxed text-center">
+                    Confirmar que los equipos han sido recepcionados correctamente
+                </p>
+                <div class="bg-rd-surface border border-rd-border rounded-md px-4 py-2.5 text-center text-xs text-gray-600">
+                    Pedido: <span id="receive-order-modal-id" class="font-extrabold text-[#111111]">PED-001-0057438</span>
+                </div>
+            </div>
+            <div class="bg-rd-surface border-t border-rd-border px-5 py-4 flex flex-col sm:flex-row items-center justify-end gap-2.5">
+                <button
+                    type="button"
+                    onclick="closeReceiveOrderModal()"
+                    class="w-full sm:w-auto px-5 py-2.5 border-2 border-[#111111] bg-white text-[#111111] text-xs font-bold uppercase tracking-wider rounded hover:bg-gray-100 transition"
+                >
+                    Cancelar
+                </button>
+                <button
+                    type="button"
+                    onclick="confirmReceiveOrder()"
+                    class="w-full sm:w-auto px-5 py-2.5 border-2 border-[#CC0000] bg-[#CC0000] text-white text-xs font-bold uppercase tracking-wider rounded hover:bg-red-700 active:scale-[0.98] transition flex items-center justify-center gap-1.5"
+                >
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                    <span>Confirmar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MENÚ CONTEXTUAL: PEDIDOS DESPACHADOS ==================== -->
+    <div id="orders-context-menu" class="hidden fixed z-50 min-w-[215px] bg-white border border-rd-border rounded-lg shadow-2xl py-1.5 text-sm">
+        <button
+            type="button"
+            onclick="startReceptionFromContextMenu()"
+            class="w-full text-left px-4 py-2.5 flex items-center gap-2.5 font-semibold text-[#111111] hover:bg-rd-surface hover:text-[#CC0000] transition"
+        >
+            <i data-lucide="package-check" class="w-4 h-4 shrink-0"></i>
+            <span>Recepcionar equipos</span>
+        </button>
+    </div>
+
+    <!-- ==================== VIEW B: 3-STEP ACTA DE DESPACHO WIZARD ==================== -->
+    <div id="view-wizard" class="hidden flex-1 flex-col min-h-screen pb-24">
+        <!-- Top Dark Header -->
+        <header class="bg-[#111111] text-white px-4 pt-4 pb-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-[#CC0000] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-sm tracking-wider uppercase">
+                            EQUIPO
+                        </span>
+                        <span id="wizard-header-order-label" class="text-xs sm:text-sm font-medium text-gray-300 tracking-wide">
+                            ACTA DE DESPACHO PED-001-0057438
+                        </span>
+                    </div>
+                    <button type="button" onclick="returnToEquipmentList()"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-300 hover:text-white transition">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                        <span>Volver a equipos</span>
+                    </button>
+                </div>
+                <h1 id="wizard-header-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight uppercase mb-1">
+                    C250-18-COMPRESOR TRANSPORTABLE DE 250 CFM
+                </h1>
+                <p id="wizard-header-client" class="text-sm font-medium text-gray-200 uppercase">
+                    ACVO INGENIERIA Y CONSTRUCCION S.A.C.
+                </p>
+                <div class="border-t border-gray-800 mt-3 pt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-300">
+                    <span class="font-semibold text-gray-400 uppercase">OBRA:</span>
+                    <span id="wizard-header-obra" class="uppercase font-medium">MANTENIMIENTO DE PUENTE SUNGARU, PALCAZU, AGUAYTÍA -2026</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 3-Step Progress Stepper -->
+        <nav id="wizard-stepper-nav" class="bg-rd-surface border-b border-rd-border px-4 py-3 sm:px-6 lg:px-8 sticky top-0 z-30 shadow-sm">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-3 gap-2 sm:gap-3" id="steps-container">
+                    <!-- Rendered by JS -->
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5">
+                    <p class="text-sm text-[#111111]" id="step-subtitle">
+                        <span class="font-bold">Paso 1 de 3:</span>
+                        <span class="font-semibold">Datos Generales</span>
+                    </p>
+                    <div id="global-progress-wrap" class="hidden items-center gap-2 text-xs font-medium text-gray-600">
+                        <span>Avance total:</span>
+                        <span id="progress-badge" class="bg-[#111111] text-white px-2.5 py-0.5 rounded font-bold">0 / 0</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Wizard Content -->
+        <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-5 space-y-5">
+
+            <!-- ==================== PASO 1: DATOS GENERALES ==================== -->
+            <div id="step-view-1" class="space-y-5">
+                <section class="bg-white border border-rd-border rounded-lg p-5 sm:p-6 shadow-sm space-y-6">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold uppercase tracking-tight text-[#111111]">
+                            Datos Generales
+                        </h2>
+                        <p id="wizard-step1-desc" class="text-xs text-gray-500 mt-0.5">
+                            Verifique los datos cargados automáticamente y complete la información de entrega.
+                        </p>
+                    </div>
+
+                    <!-- Auto-filled fields -->
+                    <div class="space-y-3">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-gray-600 flex items-center gap-1.5">
+                            <span>Datos rellenados automáticamente</span>
+                            <i data-lucide="info" class="w-3.5 h-3.5 text-gray-400"></i>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Código de equipo</label>
+                                <input type="text" id="field-codigo" readonly value="C250-18"
+                                    class="w-full bg-[#EFECE6] border border-rd-border rounded-md px-3 py-2.5 text-sm font-semibold text-[#111111] cursor-not-allowed">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Datos del equipo</label>
+                                <input type="text" id="field-equipo" readonly value="COMPRESOR TRANSPORTABLE DE 250 CFM"
+                                    class="w-full bg-[#EFECE6] border border-rd-border rounded-md px-3 py-2.5 text-sm font-semibold text-[#111111] cursor-not-allowed">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">Datos del arrendatario</label>
+                                <input type="text" id="field-arrendatario" readonly value="ACVO INGENIERIA Y CONSTRUCCION S.A.C."
+                                    class="w-full bg-[#EFECE6] border border-rd-border rounded-md px-3 py-2.5 text-sm font-semibold text-[#111111] cursor-not-allowed">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1">RUC</label>
+                                <input type="text" id="field-ruc" readonly value="20602371931"
+                                    class="w-full bg-[#EFECE6] border border-rd-border rounded-md px-3 py-2.5 text-sm font-semibold text-[#111111] cursor-not-allowed">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1">Datos de la obra</label>
+                            <input type="text" id="field-obra" readonly value="MANTENIMIENTO DE PUENTE SUNGARU, PALCAZU, AGUAYTÍA -2026"
+                                class="w-full bg-[#EFECE6] border border-rd-border rounded-md px-3 py-2.5 text-sm font-semibold text-[#111111] cursor-not-allowed">
+                        </div>
+                    </div>
+
+                    <hr class="border-rd-border">
+
+                    <!-- Manual fields -->
+                    <div class="space-y-4">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#111111]">
+                            Datos a rellenar por el encargado
+                        </h3>
+                        <div>
+                            <label for="lugar-entrega" id="label-lugar" class="block text-xs font-semibold text-[#111111] mb-1">
+                                Lugar de entrega <span class="text-[#CC0000]">*</span>
+                            </label>
+                            <input type="text" id="lugar-entrega" placeholder="Ingrese el lugar de entrega (ej. HUACHIPA)"
+                                class="w-full bg-white border border-rd-border rounded-md px-3 py-2.5 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111] transition">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="fecha-entrega" id="label-fecha" class="block text-xs font-semibold text-[#111111] mb-1">
+                                    Fecha de entrega <span class="text-[#CC0000]">*</span>
+                                </label>
+                                <input type="date" id="fecha-entrega" value="2026-12-22"
+                                    class="w-full bg-white border border-rd-border rounded-md px-3 py-2.5 text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111] transition">
+                            </div>
+                            <div>
+                                <label for="horometro-entrega" id="label-horometro" class="block text-xs font-semibold text-[#111111] mb-1">
+                                    Horómetro de entrega <span class="text-[#CC0000]">*</span>
+                                </label>
+                                <input type="text" id="horometro-entrega" placeholder="Ingresa el valor (ej. 3,450)"
+                                    class="w-full bg-white border border-rd-border rounded-md px-3 py-2.5 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111] transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="condicion-inicial" class="block text-xs font-semibold text-[#111111] mb-1">
+                                Condición inicial del equipo <span class="text-[#CC0000]">*</span>
+                            </label>
+                            <select id="condicion-inicial" onchange="handleCondicionInicialChange()"
+                                class="w-full bg-white border border-rd-border rounded-md px-3 py-2.5 text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111] transition">
+                                <option value="" disabled selected hidden>Seleccione la condición del equipo</option>
+                                <option value="Operativo">Operativo</option>
+                                <option value="Operativo con observación">Operativo con observación</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                            <div id="condicion-otro-wrap" class="hidden mt-3">
+                                <label for="condicion-otro-texto" class="block text-xs font-semibold text-[#111111] mb-1">
+                                    Especifique el estado del equipo <span class="text-[#CC0000]">*</span>
+                                </label>
+                                <input type="text" id="condicion-otro-texto" placeholder="Ingrese el estado del equipo..."
+                                    class="w-full bg-white border border-rd-border rounded-md px-3 py-2.5 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111] transition">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ==================== PASO 2: INSPECCIÓN Y CONDICIÓN ==================== -->
+            <div id="step-view-2" class="hidden space-y-5">
+                <!-- Condition Legend Card (sticky below stepper) -->
+                <section id="condition-legend-card" class="sticky z-20 bg-white/95 backdrop-blur-sm border border-rd-border rounded-lg p-3 sm:p-4 shadow-md" style="top: 104px;">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <h2 id="condition-legend-title" class="text-xs font-extrabold uppercase tracking-wider text-gray-600 flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-4 h-4 text-[#111111]"></i>
+                            <span>Leyenda de Condición de Entrega (Toca un botón para seleccionar o deseleccionar)</span>
+                        </h2>
+                        <button type="button" id="toggle-all-btn" class="text-xs font-semibold text-[#111111] hover:text-[#CC0000] underline underline-offset-2 transition">
+                            Contraer todas las secciones
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs">
+                        <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded px-2.5 py-2">
+                            <span class="w-6 h-6 rounded bg-[#10B981] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                            <span class="text-emerald-950 font-medium leading-tight">Bien, en buenas condiciones</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-red-50 border border-red-200 rounded px-2.5 py-2">
+                            <span class="w-6 h-6 rounded bg-[#DC2626] text-white flex items-center justify-center font-bold text-xs shrink-0">X</span>
+                            <span class="text-red-950 font-medium leading-tight">Presenta alguna observación</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 rounded px-2.5 py-2">
+                            <span class="w-6 h-6 rounded bg-[#D97706] text-white flex items-center justify-center font-bold text-xs shrink-0">~</span>
+                            <span class="text-amber-950 font-medium leading-tight">Por probar, debe ser revisado</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-orange-50 border border-orange-200 rounded px-2.5 py-2">
+                            <span class="w-6 h-6 rounded bg-[#EA580C] text-white flex items-center justify-center font-bold text-xs shrink-0">R</span>
+                            <span class="text-orange-950 font-medium leading-tight">Para reparación o reponer</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-100 border border-slate-300 rounded px-2.5 py-2">
+                            <span class="w-6 h-6 rounded bg-[#64748B] text-white flex items-center justify-center font-bold text-xs shrink-0">—</span>
+                            <span class="text-slate-800 font-medium leading-tight">No se aplica al equipo</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dynamic Checklist Sections Container -->
+                <div id="checklist-container" class="space-y-4">
+                    <!-- Sections rendered by JS -->
+                </div>
+
+
+                <!-- Dynamic Recuperaciones Section (shown only in Acta de Recepción) -->
+                <section id="sec-recuperaciones" class="hidden bg-white border border-rd-border rounded-lg overflow-hidden shadow-sm">
+                    <div
+                        onclick="toggleSection('sec-recuperaciones')"
+                        class="bg-rd-surface hover:bg-[#EAE6DC] px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none transition border-b border-rd-border"
+                    >
+                        <div class="flex items-center gap-2.5">
+                            <i id="chevron-sec-recuperaciones" data-lucide="chevron-down" class="w-5 h-5 text-[#111111] transition-transform duration-200"></i>
+                            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#111111]">
+                                Recuperaciones
+                            </h3>
+                            <span id="badge-sec-recuperaciones" class="text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600 border border-gray-200">
+                                0 ítems
+                            </span>
+                        </div>
+                    </div>
+
+                    <div id="body-sec-recuperaciones" class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[600px]">
+                            <thead>
+                                <tr class="bg-gray-100 text-[11px] uppercase tracking-wider text-gray-500 font-bold">
+                                    <th class="py-2 px-2 sm:px-3 w-56">Nombre del ítem</th>
+                                    <th class="py-2 px-2 sm:px-3 text-center w-24">Cantidad</th>
+                                    <th class="py-2 px-2 sm:px-3">Descripción</th>
+                                    <th class="py-2 px-2 w-10"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-sec-recuperaciones">
+                                <!-- Rendered dynamically by JS -->
+                            </tbody>
+                        </table>
+                        <div id="empty-state-sec-recuperaciones" class="px-4 py-6 text-center bg-white border-t border-gray-200">
+                            <p class="text-xs sm:text-sm text-gray-500 font-medium">
+                                No se han registrado recuperaciones. Haz clic en "Agregar ítem" para añadir uno.
+                            </p>
+                        </div>
+                        <div class="p-3 sm:px-5 bg-rd-surface border-t border-gray-200 flex flex-wrap items-center justify-end gap-2">
+                            <button
+                                type="button"
+                                onclick="addRecuperacionRow()"
+                                class="text-xs sm:text-sm font-bold bg-[#111111] hover:bg-black text-white px-4 py-2 rounded flex items-center gap-1.5 shadow-sm active:scale-95 transition"
+                            >
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Agregar ítem</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Observations Textarea -->
+                <section class="bg-white border border-rd-border rounded-lg p-4 sm:p-5 shadow-sm">
+                    <label for="observaciones" class="block text-sm font-extrabold uppercase tracking-wide text-[#111111] mb-2">
+                        Observaciones
+                    </label>
+                    <textarea
+                        id="observaciones"
+                        rows="3"
+                        placeholder="Ej. Equipo operativo. Incluye 01 Bandeja antiderrame..."
+                        class="w-full border border-rd-border rounded-md p-3 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111] transition"
+                    ></textarea>
+                </section>
+            </div>
+
+            <!-- ==================== PASO 3: FIRMAS DE ENTREGA ==================== -->
+            <div id="step-view-3" class="hidden space-y-5">
+                <!-- Legal Declaration -->
+                <section class="bg-white border border-rd-border rounded-lg p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-full bg-[#EFECE6] flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="file-signature" class="w-5 h-5 text-[#111111]"></i>
+                        </div>
+                        <div>
+                            <h2 id="wizard-legal-title" class="text-base sm:text-lg font-extrabold uppercase tracking-tight text-[#111111] mb-1">
+                                Declaración y Firmas de Entrega
+                            </h2>
+                            <p id="wizard-legal-text" class="text-xs sm:text-sm text-gray-700 leading-relaxed italic">
+                                "Encontrándose presentes, un representante autorizado por el ARRENDATARIO, y un representante del ARRENDADOR, RD RENTAL S.A.C. RUC: 20517668657, se hace constar por medio de la presente Acta, el estado y condición del equipo en el momento de la ENTREGA en la fecha arriba indicada."
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2 Signature Pads -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Pad 1: Arrendador -->
+                    <section class="bg-white border border-rd-border rounded-lg overflow-hidden shadow-sm flex flex-col">
+                        <div class="bg-rd-surface border-b border-rd-border px-4 py-3 flex items-center justify-between gap-2">
+                            <div>
+                                <h3 id="sig-arrendador-title" class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#111111]">
+                                    Arrendador en la Entrega
+                                </h3>
+                                <p class="text-[11px] font-medium text-gray-500">RD RENTAL S.A.C.</p>
+                            </div>
+                            <button type="button" onclick="clearSignature('sig-arrendador')"
+                                class="text-xs font-bold text-[#CC0000] hover:bg-red-50 border border-red-200 rounded px-2.5 py-1.5 flex items-center gap-1 transition">
+                                <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                                <span>Limpiar firma</span>
+                            </button>
+                        </div>
+                        <div class="p-4 space-y-4 flex-1">
+                            <div>
+                                <div class="relative border-2 border-dashed border-gray-300 rounded-md bg-gray-50/70 overflow-hidden">
+                                    <canvas id="sig-arrendador" class="sig-canvas w-full h-44 block"></canvas>
+                                    <span id="hint-sig-arrendador" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-medium text-gray-400">
+                                        Firme aquí con el dedo o mouse
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label for="arrendador-nombre" class="block text-xs font-semibold text-[#111111] mb-1">
+                                        Nombre y Apellido <span class="text-[#CC0000]">*</span>
+                                    </label>
+                                    <input type="text" id="arrendador-nombre" placeholder="Ej. Fernando Palencia Leal"
+                                        class="w-full border border-rd-border rounded-md px-3 py-2 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111]">
+                                </div>
+                                <div>
+                                    <label for="arrendador-dni" class="block text-xs font-semibold text-[#111111] mb-1">
+                                        DNI / Cargo
+                                    </label>
+                                    <input type="text" id="arrendador-dni" placeholder="Ej. 45891234 / Encargado de Despacho"
+                                        class="w-full border border-rd-border rounded-md px-3 py-2 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111]">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Pad 2: Arrendatario / Testigos / Transportista -->
+                    <section class="bg-white border border-rd-border rounded-lg overflow-hidden shadow-sm flex flex-col">
+                        <div class="bg-rd-surface border-b border-rd-border px-4 py-3 flex items-center justify-between gap-2">
+                            <div>
+                                <h3 id="sig-arrendatario-title" class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#111111]">
+                                    Arrendatario / Testigos / Transportista en la Entrega
+                                </h3>
+                                <p id="sig-client-subtitle" class="text-[11px] font-medium text-gray-500">ACVO INGENIERIA Y CONSTRUCCION S.A.C.</p>
+                            </div>
+                            <button type="button" onclick="clearSignature('sig-arrendatario')"
+                                class="text-xs font-bold text-[#CC0000] hover:bg-red-50 border border-red-200 rounded px-2.5 py-1.5 flex items-center gap-1 transition">
+                                <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                                <span>Limpiar firma</span>
+                            </button>
+                        </div>
+                        <div class="p-4 space-y-4 flex-1">
+                            <div>
+                                <div class="relative border-2 border-dashed border-gray-300 rounded-md bg-gray-50/70 overflow-hidden">
+                                    <canvas id="sig-arrendatario" class="sig-canvas w-full h-44 block"></canvas>
+                                    <span id="hint-sig-arrendatario" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-medium text-gray-400">
+                                        Firme aquí con el dedo o mouse
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label for="arrendatario-nombre" class="block text-xs font-semibold text-[#111111] mb-1">
+                                        Nombre y Apellido <span class="text-[#CC0000]">*</span>
+                                    </label>
+                                    <input type="text" id="arrendatario-nombre" placeholder="Ej. Carlos Mendoza Ríos"
+                                        class="w-full border border-rd-border rounded-md px-3 py-2 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111]">
+                                </div>
+                                <div>
+                                    <label for="arrendatario-dni" class="block text-xs font-semibold text-[#111111] mb-1">
+                                        DNI / Cargo
+                                    </label>
+                                    <input type="text" id="arrendatario-dni" placeholder="Ej. 71234567 / Transportista / Residente"
+                                        class="w-full border border-rd-border rounded-md px-3 py-2 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111]">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Fixed Bottom Action Bar (Wizard only) -->
+        <footer class="fixed bottom-0 left-0 right-0 bg-white border-t border-rd-border px-4 py-3 sm:px-6 lg:px-8 z-40 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]">
+            <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+                <button
+                    type="button"
+                    id="btn-back"
+                    class="px-5 sm:px-8 py-2.5 border-2 border-[#111111] bg-white text-[#111111] text-xs sm:text-sm font-bold uppercase tracking-wider rounded hover:bg-gray-100 active:scale-[0.98] transition"
+                >
+                    CANCELAR
+                </button>
+                <div id="footer-progress-wrap" class="hidden sm:flex items-center gap-2 text-xs font-semibold text-gray-600">
+                    <span>Completados:</span>
+                    <span id="footer-progress" class="text-[#111111] font-extrabold">0 / 0</span>
+                </div>
+                <button
+                    type="button"
+                    id="btn-continue"
+                    class="px-5 sm:px-10 py-2.5 border-2 border-[#111111] bg-[#111111] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded hover:bg-black active:scale-[0.98] transition flex items-center gap-2"
+                >
+                    <span id="btn-continue-label">CONTINUAR</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4" id="btn-continue-icon"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Custom Toast / Message Box (No alert()) -->
+    <div id="toast-box" class="fixed top-20 right-4 z-50 transform transition-all duration-300 translate-y-[-20px] opacity-0 pointer-events-none max-w-sm">
+        <div id="toast-content" class="bg-[#111111] text-white px-4 py-3 rounded-lg shadow-xl border-l-4 border-[#CC0000] flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0" id="toast-icon"></i>
+            <span id="toast-message">Mensaje del sistema</span>
+        </div>
+    </div>
+
+    <script>
+        // Order & Equipment State
+        const ORDERS_LIST = [
+            {
+                id: 'PED-001-0057438',
+                fecha: '03/12/2026',
+                cliente: 'ACVO INGENIERIA Y CONSTRUCCION S.A.C.',
+                ruc: '20602371931',
+                obra: 'MANTENIMIENTO DE PUENTE SUNGARU, PALCAZU, AGUAYTÍA -2026',
+                status: 'PENDIENTE',
+                qtyLabel: '2 EQUIPOS'
+            },
+            {
+                id: 'PED-001-0057431',
+                fecha: '02/12/2026',
+                cliente: 'CONSORCIO PUENTE CHALACO',
+                ruc: '20605128492',
+                obra: 'PUENTE SANTA ROSA-2026',
+                status: 'DESPACHADO',
+                qtyLabel: '1 EQUIPO'
+            },
+            {
+                id: 'PED-001-0057425',
+                fecha: '30/11/2026',
+                cliente: 'CONSTRUCTORA SAN MARTÍN S.A.',
+                ruc: '20100123456',
+                obra: 'AMPLIACIÓN PLANTA HUACHIPA',
+                status: 'PENDIENTE',
+                qtyLabel: '3 EQUIPOS'
+            },
+            {
+                id: 'PED-001-0057419',
+                fecha: '28/11/2026',
+                cliente: 'INGENIERÍA CIVIL MONTAJES S.A.C.',
+                ruc: '20547896321',
+                obra: 'PROYECTO LÍNEA 2 METRO DE LIMA',
+                status: 'PENDIENTE',
+                qtyLabel: '4 EQUIPOS'
+            },
+            {
+                id: 'PED-001-0057412',
+                fecha: '26/11/2026',
+                cliente: 'GRUPO COBRA PERÚ',
+                ruc: '20509876543',
+                obra: 'SUBESTACIÓN ELÉCTRICA CHILCA',
+                status: 'PENDIENTE',
+                qtyLabel: '1 EQUIPO'
+            },
+            {
+                id: 'PED-001-0057405',
+                fecha: '24/11/2026',
+                cliente: 'COLPATRIA CONSTRUCCIONES',
+                ruc: '20512349876',
+                obra: 'MEJORAMIENTO VÍA PASCO',
+                status: 'PENDIENTE',
+                qtyLabel: '2 EQUIPOS'
+            }
+        ];
+
+        const ORDER_INFO = {
+            pedido: 'PED-001-0057438',
+            fecha: '03/12/2026',
+            cliente: 'ACVO INGENIERIA Y CONSTRUCCION S.A.C.',
+            ruc: '20602371931',
+            obra: 'MANTENIMIENTO DE PUENTE SUNGARU, PALCAZU, AGUAYTÍA -2026'
+        };
+
+        const EQUIPMENT_BY_ORDER = {
+            'PED-001-0057438': [
+                {
+                    id: 'C250-18',
+                    code: 'C250-18',
+                    desc: 'COMPRESOR DE AIRE 250 CFM',
+                    fullTitle: 'COMPRESOR TRANSPORTABLE DE 250 CFM',
+                    brand: 'ATLAS COPCO',
+                    model: 'XAS 250',
+                    hourMeter: '3,450 hrs',
+                    hourMeterRaw: '3,450',
+                    status: 'PENDIENTE', // 'PENDIENTE' | 'ACTA GENERADA'
+                    receptionStatus: 'PENDIENTE' // 'PENDIENTE' | 'ACTA GENERADA'
+                },
+                {
+                    id: 'G150-04',
+                    code: 'G150-04',
+                    desc: 'GRUPO ELECTRÓGENO 150 kVA',
+                    fullTitle: 'GRUPO ELECTRÓGENO 150 kVA',
+                    brand: 'CATERPILLAR',
+                    model: 'DE150E0',
+                    hourMeter: '4,120 hrs',
+                    hourMeterRaw: '4,120',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                }
+            ],
+            'PED-001-0057431': [
+                {
+                    id: 'T100-07',
+                    code: 'T100-07',
+                    desc: 'TORRE DE ILUMINACIÓN 4000W',
+                    fullTitle: 'TORRE DE ILUMINACIÓN 4000W',
+                    brand: 'GENERAC',
+                    model: 'MLT4060M',
+                    hourMeter: '1,890 hrs',
+                    hourMeterRaw: '1,890',
+                    status: 'ACTA GENERADA',
+                    receptionStatus: 'PENDIENTE'
+                }
+            ],
+            'PED-001-0057425': [
+                {
+                    id: 'G100-12',
+                    code: 'G100-12',
+                    desc: 'GRUPO ELECTRÓGENO 100 kVA',
+                    fullTitle: 'GRUPO ELECTRÓGENO 100 kVA',
+                    brand: 'CUMMINS',
+                    model: 'C100D6',
+                    hourMeter: '2,640 hrs',
+                    hourMeterRaw: '2,640',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                },
+                {
+                    id: 'MS300-05',
+                    code: 'MS300-05',
+                    desc: 'MOTOSOLDADORA 300 AMP',
+                    fullTitle: 'MOTOSOLDADORA 300 AMP',
+                    brand: 'MILLER',
+                    model: 'BIG BLUE 300 PRO',
+                    hourMeter: '1,420 hrs',
+                    hourMeterRaw: '1,420',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                },
+                {
+                    id: 'T100-11',
+                    code: 'T100-11',
+                    desc: 'TORRE DE ILUMINACIÓN 4000W',
+                    fullTitle: 'TORRE DE ILUMINACIÓN 4000W',
+                    brand: 'ALLMAND',
+                    model: 'NIGHT-LITE PRO II',
+                    hourMeter: '980 hrs',
+                    hourMeterRaw: '980',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                }
+            ],
+            'PED-001-0057419': [
+                {
+                    id: 'G250-03',
+                    code: 'G250-03',
+                    desc: 'GRUPO ELECTRÓGENO 250 kVA',
+                    fullTitle: 'GRUPO ELECTRÓGENO 250 kVA',
+                    brand: 'CATERPILLAR',
+                    model: 'DE250E0',
+                    hourMeter: '5,110 hrs',
+                    hourMeterRaw: '5,110',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                },
+                {
+                    id: 'C185-22',
+                    code: 'C185-22',
+                    desc: 'COMPRESOR DE AIRE 185 CFM',
+                    fullTitle: 'COMPRESOR TRANSPORTABLE DE 185 CFM',
+                    brand: 'ATLAS COPCO',
+                    model: 'XAS 185',
+                    hourMeter: '2,950 hrs',
+                    hourMeterRaw: '2,950',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                },
+                {
+                    id: 'T100-19',
+                    code: 'T100-19',
+                    desc: 'TORRE DE ILUMINACIÓN LED',
+                    fullTitle: 'TORRE DE ILUMINACIÓN LED',
+                    brand: 'GENERAC',
+                    model: 'MLT4080KV',
+                    hourMeter: '740 hrs',
+                    hourMeterRaw: '740',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                },
+                {
+                    id: 'MS400-02',
+                    code: 'MS400-02',
+                    desc: 'MOTOSOLDADORA 400 AMP',
+                    fullTitle: 'MOTOSOLDADORA 400 AMP',
+                    brand: 'LINCOLN ELECTRIC',
+                    model: 'VANTAGE 400',
+                    hourMeter: '3,210 hrs',
+                    hourMeterRaw: '3,210',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                }
+            ],
+            'PED-001-0057412': [
+                {
+                    id: 'G060-09',
+                    code: 'G060-09',
+                    desc: 'GRUPO ELECTRÓGENO 60 kVA',
+                    fullTitle: 'GRUPO ELECTRÓGENO 60 kVA',
+                    brand: 'MODASA',
+                    model: 'MP-60',
+                    hourMeter: '1,305 hrs',
+                    hourMeterRaw: '1,305',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                }
+            ],
+            'PED-001-0057405': [
+                {
+                    id: 'C250-24',
+                    code: 'C250-24',
+                    desc: 'COMPRESOR DE AIRE 250 CFM',
+                    fullTitle: 'COMPRESOR TRANSPORTABLE DE 250 CFM',
+                    brand: 'INGERSOLL RAND',
+                    model: 'P250WJD',
+                    hourMeter: '3,870 hrs',
+                    hourMeterRaw: '3,870',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                },
+                {
+                    id: 'G120-06',
+                    code: 'G120-06',
+                    desc: 'GRUPO ELECTRÓGENO 120 kVA',
+                    fullTitle: 'GRUPO ELECTRÓGENO 120 kVA',
+                    brand: 'PERKINS',
+                    model: 'P120P',
+                    hourMeter: '2,415 hrs',
+                    hourMeterRaw: '2,415',
+                    status: 'PENDIENTE',
+                    receptionStatus: 'PENDIENTE'
+                }
+            ]
+        };
+
+        let activeOrderId = 'PED-001-0057438';
+        let activeEquipmentId = null;
+        let currentMode = 'despacho'; // 'despacho' | 'recepcion'
+        let ordersSection = 'despacho'; // 'despacho' | 'recepcion'
+        let contextMenuOrderId = null;
+        const closedOrders = new Set();
+        const receivedOrders = new Set();
+        const recuperacionesByEquipment = {};
+        let recuperacionCounter = 0;
+
+        function getActiveOrder() {
+            return ORDERS_LIST.find(o => o.id === activeOrderId) || ORDERS_LIST[0];
+        }
+
+        function getActiveEquipmentList() {
+            if (!EQUIPMENT_BY_ORDER[activeOrderId]) {
+                return [];
+            }
+            return EQUIPMENT_BY_ORDER[activeOrderId];
+        }
+
+        // 3 Steps Definition
+        const STEPS = [
+            { num: 1, title: 'Datos Generales', icon: 'file-text' },
+            { num: 2, title: 'Inspección y Condición de Entrega', icon: 'clipboard-check' },
+            { num: 3, title: 'Firmas de Entrega', icon: 'pen-tool' }
+        ];
+
+        function getActiveSteps() {
+            const isRecepcion = currentMode === 'recepcion';
+            return [
+                { num: 1, title: 'Datos Generales', icon: 'file-text' },
+                { num: 2, title: isRecepcion ? 'Inspección y Condición de Recepción' : 'Inspección y Condición de Entrega', icon: 'clipboard-check' },
+                { num: 3, title: isRecepcion ? 'Firmas de Recepción' : 'Firmas de Entrega', icon: 'pen-tool' }
+            ];
+        }
+
+        let currentStep = 1;
+        const visitedSteps = new Set([1]);
+
+        // 5 Direct Condition Buttons
+        const CONDITION_OPTIONS = [
+            { value: 'bien',    symbol: '✓', title: 'Bien, en buenas condiciones',   activeClass: 'active-ok' },
+            { value: 'obs',     symbol: 'X', title: 'Presenta alguna observación',   activeClass: 'active-obs' },
+            { value: 'probar',  symbol: '~', title: 'Por probar, debe ser revisado', activeClass: 'active-test' },
+            { value: 'reparar', symbol: 'R', title: 'Para reparación o reponer',     activeClass: 'active-rep' },
+            { value: 'na',      symbol: '—', title: 'No se aplica al equipo',        activeClass: 'active-na' }
+        ];
+
+        // Exact 8 checklist sections & items from physical RD Rental form
+        const CHECKLIST_DATA = [
+            {
+                id: 'sec-1',
+                title: '1. MOTOR DE COMBUSTIÓN INTERNA',
+                items: [
+                    { cd: '2', desc: 'Batería(s)' },
+                    { cd: '1', desc: 'Soporte/Seguros de batería(s)' },
+                    { cd: '3', desc: 'Cables de batería(s) y terminales (+/-)' },
+                    { cd: '1', desc: 'Llave de contacto baterías' },
+                    { cd: '1', desc: 'Arrancador' },
+                    { cd: '1', desc: 'Alternador, soporte y templador' },
+                    { cd: '-', desc: 'Faja(s) de ventilador / alternador' },
+                    { cd: '-', desc: 'Tapa(s) de radiador / tanque expansión' },
+                    { cd: '-', desc: 'Rejillas de protección de radiador' },
+                    { cd: '-', desc: 'Rejillas de seguridad de ventilador' },
+                    { cd: '-', desc: 'Tapa de aceite' },
+                    { cd: '1', desc: 'Varilla de aceite' },
+                    { cd: '1', desc: 'Base de filtro de aceite' },
+                    { cd: '1', desc: 'Válvula / Tapón de drenaje de aceite' },
+                    { cd: '1', desc: 'Bomba manual para drenaje de aceite' },
+                    { cd: '1', desc: 'Prefiltro / Vaso de vidrio' },
+                    { cd: '1', desc: 'Bomba de transferencia de comb.' },
+                    { cd: '1', desc: 'Base de filtro de combustible' },
+                    { cd: '1', desc: 'Switch / Sensor de Presión de Aceite' },
+                    { cd: '1', desc: 'Switch / Sensor de Temperatura' },
+                    { cd: '-', desc: 'Porta filtro de aire / Protector de lluvia' },
+                    { cd: '-', desc: 'Indicador de restricción de aire' },
+                    { cd: '1', desc: 'Turbo compresor' },
+                    { cd: '-', desc: 'Precalentador / Bujías Incandescentes' },
+                    { cd: '1', desc: 'Tubo silenciador' },
+                    { cd: '1', desc: 'Tubo de escape / Protector de lluvia' }
+                ]
+            },
+            {
+                id: 'sec-2',
+                title: '2. GENERADOR',
+                items: [
+                    { cd: '1', desc: 'Regulador de Voltaje AVR' },
+                    { cd: '1', desc: 'Interruptor termomagnético general' }
+                ]
+            },
+            {
+                id: 'sec-3',
+                title: '3. PANEL DE CONTROL',
+                items: [
+                    { cd: '1', desc: 'Voltímetro' },
+                    { cd: '1', desc: 'Amperímetro' },
+                    { cd: '1', desc: 'Frecuencímetro' },
+                    { cd: '1', desc: 'Módulo de control' },
+                    { cd: '-', desc: 'Conmutador de amperímetro/voltímetro' },
+                    { cd: '-', desc: 'Interruptores y tomacorrientes secund' },
+                    { cd: '1', desc: 'Reloj de presión de aceite' },
+                    { cd: '1', desc: 'Reloj de temperatura de motor' },
+                    { cd: '1', desc: 'Botón de parada de emergencia' },
+                    { cd: '1', desc: 'Regulador de Velocidad GAC' },
+                    { cd: '1', desc: 'Llave de tablero' },
+                    { cd: '1', desc: 'Llave de contacto' },
+                    { cd: '1', desc: 'Horómetro' }
+                ]
+            },
+            {
+                id: 'sec-4',
+                title: '4. CHASIS / TANQUE DE COMBUSTIBLE',
+                items: [
+                    { cd: '-', desc: 'Estado del Tanque de combustible' },
+                    { cd: '-', desc: 'Estado de Bastidor y Resilentes' },
+                    { cd: '1', desc: 'Tapa de Tanque' },
+                    { cd: '1', desc: 'Indicador nivel de combustible' },
+                    { cd: '2', desc: 'Niples / codos / válvulas' },
+                    { cd: '2', desc: 'Mangueras de combustible' },
+                    { cd: '1', desc: 'Portafiltro y elemento Racor' }
+                ]
+            },
+            {
+                id: 'sec-5',
+                title: '5. CABINAS MOVILES O ESTACIONARIAS',
+                items: [
+                    { cd: '-', desc: 'Estado de Cabina' },
+                    { cd: '-', desc: 'Estado de Forro anti-acústico' },
+                    { cd: '-', desc: 'Estado de puertas, chapas y bisagras' },
+                    { cd: '-', desc: 'Señales de seguridad (post. y laterales)' },
+                    { cd: '-', desc: 'Neumáticos / Guardafangos' },
+                    { cd: '-', desc: 'Gatas / parantes con pin' },
+                    { cd: '1', desc: 'Garrucha' },
+                    { cd: '1', desc: 'Tiro con cadenas' },
+                    { cd: '1', desc: 'Barra de puesta a tierra / cable de Cu' }
+                ]
+            },
+            {
+                id: 'sec-6',
+                title: '6. MOTOSOLDADORA',
+                items: [
+                    { cd: '1', desc: 'Cable 2/0 AWG (-) con tenaza' },
+                    { cd: '1', desc: 'Cable 2/0 AWG (+) con portaelectrodo' }
+                ]
+            },
+            {
+                id: 'sec-7',
+                title: '7. TORRE DE ILUMINACIÓN',
+                items: [
+                    { cd: '2', desc: 'Catalinas, poleas y cables de acero' },
+                    { cd: '4', desc: 'Luminarias de 1000W' },
+                    { cd: '2', desc: 'Barras de extensión de gatas' },
+                    { cd: '1', desc: 'Caja de distribución' },
+                    { cd: '2', desc: 'Pines de mástil' }
+                ]
+            },
+            {
+                id: 'sec-8',
+                title: '8. OTROS',
+                items: []
+            }
+        ];
+
+        let allExpanded = true;
+        let totalItems = 0;
+        let customItemCounter = 0;
+        const sigPads = {
+            'sig-arrendador': { drawing: false, hasInk: false },
+            'sig-arrendatario': { drawing: false, hasInk: false }
+        };
+
+        // Custom Toast Notification Helper
+        function showToast(message, type = 'info') {
+            const toastBox = document.getElementById('toast-box');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            const toastContent = document.getElementById('toast-content');
+
+            toastMessage.textContent = message;
+
+            if (type === 'success') {
+                toastContent.className = 'bg-[#111111] text-white px-4 py-3 rounded-lg shadow-xl border-l-4 border-emerald-500 flex items-center gap-3 text-sm font-medium';
+                toastIcon.setAttribute('data-lucide', 'check-circle-2');
+                toastIcon.className = 'w-5 h-5 text-emerald-400 shrink-0';
+            } else {
+                toastContent.className = 'bg-[#111111] text-white px-4 py-3 rounded-lg shadow-xl border-l-4 border-[#CC0000] flex items-center gap-3 text-sm font-medium';
+                toastIcon.setAttribute('data-lucide', 'info');
+                toastIcon.className = 'w-5 h-5 text-red-400 shrink-0';
+            }
+            lucide.createIcons();
+
+            toastBox.classList.remove('translate-y-[-20px]', 'opacity-0', 'pointer-events-none');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toastBox.classList.add('translate-y-[-20px]', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // Update live counters on the 2-option main menu
+        function updateMainMenuCounts() {
+            const pendingCount = ORDERS_LIST.filter(o => o.status === 'PENDIENTE').length;
+            const dispatchCount = ORDERS_LIST.filter(o => o.status === 'DESPACHADO').length;
+            const despachoEl = document.getElementById('menu-count-despacho');
+            const recepcionEl = document.getElementById('menu-count-recepcion');
+            if (despachoEl) {
+                despachoEl.textContent = pendingCount === 1 ? '1 pendiente' : `${pendingCount} pendientes`;
+            }
+            if (recepcionEl) {
+                recepcionEl.textContent = dispatchCount === 1 ? '1 por recepcionar' : `${dispatchCount} por recepcionar`;
+            }
+        }
+
+        function openOrdersSection(section) {
+            hideOrdersContextMenu();
+            ordersSection = section;
+            const searchInput = document.getElementById('search-orders');
+            if (searchInput) searchInput.value = '';
+
+            document.getElementById('view-main-menu').classList.add('hidden');
+            document.getElementById('view-main-menu').classList.remove('flex');
+            document.getElementById('view-orders-list').classList.remove('hidden');
+            document.getElementById('view-orders-list').classList.add('flex');
+            renderOrdersTable();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToMainMenu() {
+            hideOrdersContextMenu();
+            document.getElementById('view-orders-list').classList.add('hidden');
+            document.getElementById('view-orders-list').classList.remove('flex');
+            document.getElementById('view-equipment-list').classList.add('hidden');
+            document.getElementById('view-equipment-list').classList.remove('flex');
+            document.getElementById('view-wizard').classList.add('hidden');
+            document.getElementById('view-wizard').classList.remove('flex');
+            document.getElementById('view-main-menu').classList.remove('hidden');
+            document.getElementById('view-main-menu').classList.add('flex');
+            updateMainMenuCounts();
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Orders List View (View 0 - Filtered by Despacho vs Recepción)
+        function renderOrdersTable() {
+            updateMainMenuCounts();
+            const isRecepcionSection = ordersSection === 'recepcion';
+            const titleEl = document.getElementById('orders-view-title');
+            const subEl = document.getElementById('orders-view-subtitle');
+            if (titleEl) {
+                titleEl.innerHTML = isRecepcionSection
+                    ? 'PEDIDOS DE ALQUILER<br class="hidden sm:inline"> PARA RECEPCIÓN'
+                    : 'PEDIDOS DE ALQUILER<br class="hidden sm:inline"> POR DESPACHAR';
+            }
+            if (subEl) {
+                subEl.textContent = 'Lista de pedidos';
+            }
+
+            const sectionOrders = ORDERS_LIST.filter(ord =>
+                isRecepcionSection
+                    ? (ord.status === 'DESPACHADO' || ord.status === 'RECEPCIONADO')
+                    : ord.status === 'PENDIENTE'
+            );
+
+            const query = (document.getElementById('search-orders').value || '').trim().toLowerCase();
+            const filtered = sectionOrders.filter(ord =>
+                ord.id.toLowerCase().includes(query) ||
+                ord.cliente.toLowerCase().includes(query) ||
+                ord.obra.toLowerCase().includes(query) ||
+                ord.status.toLowerCase().includes(query)
+            );
+
+            const tbody = document.getElementById('orders-tbody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-10 px-4 text-center text-sm text-gray-500 font-medium">
+                            ${isRecepcionSection
+                                ? 'No hay pedidos despachados o recepcionados para mostrar.'
+                                : 'No hay pedidos pendientes por despachar.'}
+                        </td>
+                    </tr>
+                `;
+                lucide.createIcons();
+                return;
+            }
+            tbody.innerHTML = filtered.map(ord => {
+                const isDispatched = ord.status === 'DESPACHADO';
+                const isReceived = ord.status === 'RECEPCIONADO';
+                let statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-red-100 text-red-700">
+                            PENDIENTE
+                       </span>`;
+                if (isDispatched) {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-[#dcfce7] text-[#166534] border border-emerald-200">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                            DESPACHADO
+                       </span>`;
+                } else if (isReceived) {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-blue-100 text-blue-800 border border-blue-200">
+                            <i data-lucide="package-check" class="w-3 h-3"></i>
+                            RECEPCIONADO
+                       </span>`;
+                }
+
+                const rowTitle = isDispatched
+                    ? 'Clic derecho para mostrar la opción "Recepcionar equipos"'
+                    : '';
+
+                return `
+                    <tr onclick="openOrder('${ord.id}')" oncontextmenu="handleOrderContextMenu(event, '${ord.id}')" title="${rowTitle}" class="hover:bg-gray-50/90 cursor-pointer transition">
+                        <td class="py-3.5 px-4 font-extrabold text-[#111111]">${ord.id}</td>
+                        <td class="py-3.5 px-4 text-gray-700 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1.5">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-gray-400"></i>
+                                ${ord.fecha}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 font-medium text-[#111111] uppercase">${ord.cliente}</td>
+                        <td class="py-3.5 px-4 text-gray-700 uppercase">${ord.obra}</td>
+                        <td class="py-3.5 px-4">${statusBadge}</td>
+                        <td class="py-3.5 px-4 text-right font-semibold text-[#111111] whitespace-nowrap">${ord.qtyLabel}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Context Menu Handlers (only for DESPACHADO orders)
+        function handleOrderContextMenu(event, orderId) {
+            const ord = ORDERS_LIST.find(o => o.id === orderId);
+            if (!ord || ord.status !== 'DESPACHADO') {
+                hideOrdersContextMenu();
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+            contextMenuOrderId = orderId;
+
+            const menu = document.getElementById('orders-context-menu');
+            menu.classList.remove('hidden');
+            lucide.createIcons();
+
+            const menuRect = menu.getBoundingClientRect();
+            let posX = event.clientX;
+            let posY = event.clientY;
+            if (posX + menuRect.width > window.innerWidth - 8) {
+                posX = Math.max(8, window.innerWidth - menuRect.width - 8);
+            }
+            if (posY + menuRect.height > window.innerHeight - 8) {
+                posY = Math.max(8, window.innerHeight - menuRect.height - 8);
+            }
+            menu.style.left = `${posX}px`;
+            menu.style.top = `${posY}px`;
+        }
+
+        function hideOrdersContextMenu() {
+            const menu = document.getElementById('orders-context-menu');
+            if (menu) menu.classList.add('hidden');
+            contextMenuOrderId = null;
+        }
+
+        function startReceptionFromContextMenu() {
+            const targetId = contextMenuOrderId;
+            hideOrdersContextMenu();
+            if (!targetId) return;
+            openOrder(targetId, 'recepcion');
+        }
+
+        function openOrder(orderId, mode = null) {
+            hideOrdersContextMenu();
+            const ord = ORDERS_LIST.find(o => o.id === orderId);
+            if (!ord || !EQUIPMENT_BY_ORDER[orderId]) {
+                showToast('No se encontraron equipos para este pedido', 'info');
+                return;
+            }
+            activeOrderId = orderId;
+            if (mode) {
+                currentMode = mode;
+            } else if (ordersSection === 'recepcion' || ord.status === 'DESPACHADO' || ord.status === 'RECEPCIONADO') {
+                currentMode = 'recepcion';
+            } else {
+                currentMode = 'despacho';
+            }
+
+            document.getElementById('view-orders-list').classList.add('hidden');
+            document.getElementById('view-equipment-list').classList.remove('hidden');
+            document.getElementById('view-equipment-list').classList.add('flex');
+            renderEquipmentTable();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Login & Logout Handlers
+        function togglePasswordVisibility() {
+            const input = document.getElementById('login-pass');
+            const icon = document.getElementById('login-pass-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const userInput = document.getElementById('login-user');
+            const passInput = document.getElementById('login-pass');
+            const userErr = document.getElementById('login-user-error');
+            const passErr = document.getElementById('login-pass-error');
+
+            const user = (userInput.value || '').trim();
+            const pass = (passInput.value || '').trim();
+            let hasError = false;
+
+            if (!user) {
+                userErr.classList.remove('hidden');
+                userInput.classList.add('border-[#CC0000]', 'ring-1', 'ring-[#CC0000]');
+                hasError = true;
+            } else {
+                userErr.classList.add('hidden');
+                userInput.classList.remove('border-[#CC0000]', 'ring-1', 'ring-[#CC0000]');
+            }
+
+            if (!pass) {
+                passErr.classList.remove('hidden');
+                passInput.classList.add('border-[#CC0000]', 'ring-1', 'ring-[#CC0000]');
+                hasError = true;
+            } else {
+                passErr.classList.add('hidden');
+                passInput.classList.remove('border-[#CC0000]', 'ring-1', 'ring-[#CC0000]');
+            }
+
+            if (hasError) return;
+
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('view-main-menu').classList.remove('hidden');
+            document.getElementById('view-main-menu').classList.add('flex');
+            updateMainMenuCounts();
+            lucide.createIcons();
+            showToast(`Bienvenido, ${user}`, 'success');
+        }
+
+        function handleLogout() {
+            hideOrdersContextMenu();
+            document.getElementById('view-main-menu').classList.add('hidden');
+            document.getElementById('view-main-menu').classList.remove('flex');
+            document.getElementById('view-orders-list').classList.add('hidden');
+            document.getElementById('view-orders-list').classList.remove('flex');
+            document.getElementById('view-equipment-list').classList.add('hidden');
+            document.getElementById('view-equipment-list').classList.remove('flex');
+            document.getElementById('view-wizard').classList.add('hidden');
+            document.getElementById('view-wizard').classList.remove('flex');
+            document.getElementById('view-login').classList.remove('hidden');
+            document.getElementById('login-pass').value = '';
+            showToast('Sesión cerrada correctamente', 'info');
+        }
+
+        function returnToOrdersList() {
+            document.getElementById('view-equipment-list').classList.add('hidden');
+            document.getElementById('view-equipment-list').classList.remove('flex');
+            document.getElementById('view-orders-list').classList.remove('hidden');
+            renderOrdersTable();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Equipment List View (View A)
+        function renderEquipmentTable() {
+            const order = getActiveOrder();
+            const equipmentList = getActiveEquipmentList();
+            const isRecepcion = currentMode === 'recepcion';
+            const isOrderClosed = closedOrders.has(order.id);
+            const isOrderReceived = receivedOrders.has(order.id) || order.status === 'RECEPCIONADO';
+
+            // Update heading & summary card
+            document.getElementById('equipment-view-title').textContent = isRecepcion
+                ? 'EQUIPOS DESPACHADOS'
+                : 'EQUIPOS POR DESPACHAR';
+            document.getElementById('equipment-view-subtitle').textContent = isRecepcion
+                ? 'Lista de equipos despachados del pedido para generar su acta de recepción'
+                : 'Detalle del pedido de alquiler para el cliente y obra seleccionados';
+
+            document.getElementById('order-summary-id').textContent = order.id;
+            document.getElementById('order-summary-fecha').textContent = order.fecha;
+            document.getElementById('order-summary-cliente').textContent = order.cliente;
+            document.getElementById('order-summary-obra').textContent = order.obra;
+
+            const query = (document.getElementById('search-equipment').value || '').trim().toLowerCase();
+            const filtered = equipmentList.filter(eq =>
+                eq.code.toLowerCase().includes(query) ||
+                eq.desc.toLowerCase().includes(query) ||
+                eq.brand.toLowerCase().includes(query) ||
+                eq.model.toLowerCase().includes(query)
+            );
+
+            const tbody = document.getElementById('equipment-tbody');
+            tbody.innerHTML = filtered.map(eq => {
+                const isDone = isRecepcion
+                    ? eq.receptionStatus === 'ACTA GENERADA'
+                    : eq.status === 'ACTA GENERADA';
+
+                let statusBadge = '';
+                if (isRecepcion) {
+                    statusBadge = isDone
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wide bg-blue-100 text-blue-800 border border-blue-200">
+                                <i data-lucide="package-check" class="w-3.5 h-3.5"></i>
+                                ACTA DE RECEPCIÓN
+                           </span>`
+                        : `<span class="inline-flex items-center px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wide bg-[#dcfce7] text-[#166534] border border-emerald-200">
+                                DESPACHADO
+                           </span>`;
+                } else {
+                    statusBadge = isDone
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wide bg-[#dcfce7] text-[#166534] border border-emerald-200">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                ACTA GENERADA
+                           </span>`
+                        : `<span class="inline-flex items-center px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wide bg-red-100 text-red-700">
+                                PENDIENTE
+                           </span>`;
+                }
+
+                let actionBtn = '';
+                if (isRecepcion) {
+                    actionBtn = isDone
+                        ? `<button type="button" onclick="openWizardForEquipment('${eq.id}')"
+                                class="inline-flex items-center gap-1.5 bg-white border border-gray-300 hover:bg-gray-50 text-[#111111] text-xs font-bold px-3.5 py-2 rounded transition">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                <span>${isOrderReceived ? 'Ver acta de recepción' : 'Ver / Editar acta'}</span>
+                           </button>`
+                        : `<button type="button" onclick="openWizardForEquipment('${eq.id}')"
+                                class="inline-flex items-center gap-1.5 bg-[#c8102e] hover:bg-[#a50d26] text-white text-xs font-bold px-4 py-2 rounded shadow-xs active:scale-95 transition whitespace-nowrap">
+                                <span>Generar acta de recepción</span>
+                           </button>`;
+                } else {
+                    actionBtn = isDone
+                        ? `<button type="button" onclick="openWizardForEquipment('${eq.id}')"
+                                class="inline-flex items-center gap-1.5 bg-white border border-gray-300 hover:bg-gray-50 text-[#111111] text-xs font-bold px-3.5 py-2 rounded transition">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                <span>${isOrderClosed ? 'Acta generada / Ver acta' : 'Ver / Editar acta'}</span>
+                           </button>`
+                        : `<button type="button" onclick="openWizardForEquipment('${eq.id}')"
+                                class="inline-flex items-center gap-1.5 bg-[#c8102e] hover:bg-[#a50d26] text-white text-xs font-bold px-4 py-2 rounded shadow-xs active:scale-95 transition">
+                                <span>Generar acta</span>
+                           </button>`;
+                }
+
+                return `
+                    <tr class="hover:bg-gray-50/80 transition">
+                        <td class="py-3.5 px-4 font-extrabold text-[#111111]">${eq.code}</td>
+                        <td class="py-3.5 px-4 font-medium text-[#111111]">${eq.desc}</td>
+                        <td class="py-3.5 px-4 text-gray-700">${eq.brand}</td>
+                        <td class="py-3.5 px-4 text-gray-700">${eq.model}</td>
+                        <td class="py-3.5 px-4 font-medium text-gray-700">${eq.hourMeter}</td>
+                        <td class="py-3.5 px-4">${statusBadge}</td>
+                        <td class="py-3.5 px-4 text-right">${actionBtn}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const countText = document.getElementById('equipment-count-text');
+            if (countText) {
+                countText.textContent = `Mostrando ${filtered.length} de ${equipmentList.length} equipos`;
+            }
+
+            // Update overall order status pill and footer action buttons
+            const doneCount = equipmentList.filter(e =>
+                isRecepcion ? e.receptionStatus === 'ACTA GENERADA' : e.status === 'ACTA GENERADA'
+            ).length;
+            const allDone = doneCount === equipmentList.length && equipmentList.length > 0;
+            const pill = document.getElementById('order-status-pill');
+            const closeBtnWrap = document.getElementById('close-order-container');
+            const receiveBtnWrap = document.getElementById('receive-order-container');
+            const closedIndicator = document.getElementById('closed-order-indicator');
+            const receivedIndicator = document.getElementById('received-order-indicator');
+
+            closeBtnWrap.classList.add('hidden');
+            receiveBtnWrap.classList.add('hidden');
+            closedIndicator.classList.add('hidden');
+            receivedIndicator.classList.add('hidden');
+
+            if (isRecepcion) {
+                if (isOrderReceived) {
+                    pill.innerHTML = `<i data-lucide="package-check" class="w-3 h-3 inline -mt-0.5 mr-1"></i>RECEPCIONADO`;
+                    pill.className = 'inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-blue-100 text-blue-800';
+                    receivedIndicator.classList.remove('hidden');
+                } else if (doneCount === 0) {
+                    pill.textContent = 'DESPACHADO';
+                    pill.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-[#dcfce7] text-[#166534]';
+                } else if (!allDone) {
+                    pill.textContent = 'RECEPCIÓN PARCIAL';
+                    pill.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-amber-100 text-amber-800';
+                } else {
+                    pill.textContent = 'LISTO PARA RECEPCIONAR';
+                    pill.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-blue-100 text-blue-800';
+                    receiveBtnWrap.classList.remove('hidden');
+                }
+            } else {
+                if (isOrderClosed) {
+                    pill.innerHTML = `<i data-lucide="lock" class="w-3 h-3 inline -mt-0.5 mr-1"></i>CERRADO`;
+                    pill.className = 'inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-slate-800 text-white';
+                    closedIndicator.classList.remove('hidden');
+                } else if (doneCount === 0) {
+                    pill.textContent = 'PENDIENTE';
+                    pill.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-red-100 text-red-700';
+                } else if (!allDone) {
+                    pill.textContent = 'PARCIAL';
+                    pill.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-amber-100 text-amber-800';
+                } else {
+                    pill.textContent = 'COMPLETADO';
+                    pill.className = 'px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide bg-[#dcfce7] text-[#166534]';
+                    closeBtnWrap.classList.remove('hidden');
+                }
+            }
+
+            lucide.createIcons();
+        }
+
+        // Close Order Modal Controls (Despacho)
+        function openCloseOrderModal() {
+            const order = getActiveOrder();
+            const idEl = document.getElementById('close-order-modal-id');
+            if (idEl) idEl.textContent = order.id;
+            const modal = document.getElementById('close-order-modal');
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeCloseOrderModal() {
+            const modal = document.getElementById('close-order-modal');
+            modal.classList.add('hidden');
+        }
+
+        function confirmCloseOrder() {
+            const order = getActiveOrder();
+            closedOrders.add(order.id);
+            order.status = 'DESPACHADO';
+            ordersSection = 'recepcion';
+            closeCloseOrderModal();
+            returnToOrdersList();
+            showToast(`Pedido ${order.id} movido a Acta de Recepción (DESPACHADO).`, 'success');
+        }
+
+        // Receive Order Modal Controls (Recepción)
+        function openReceiveOrderModal() {
+            const order = getActiveOrder();
+            const idEl = document.getElementById('receive-order-modal-id');
+            if (idEl) idEl.textContent = order.id;
+            const modal = document.getElementById('receive-order-modal');
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeReceiveOrderModal() {
+            const modal = document.getElementById('receive-order-modal');
+            modal.classList.add('hidden');
+        }
+
+        function confirmReceiveOrder() {
+            const order = getActiveOrder();
+            receivedOrders.add(order.id);
+            order.status = 'RECEPCIONADO';
+            closeReceiveOrderModal();
+            returnToOrdersList();
+            showToast(`Pedido ${order.id} actualizado a RECEPCIONADO.`, 'success');
+        }
+
+        // Open 3-Step Wizard for selected equipment
+        function openWizardForEquipment(eqId) {
+            const order = getActiveOrder();
+            const equipmentList = getActiveEquipmentList();
+            const eq = equipmentList.find(e => e.id === eqId);
+            if (!eq) return;
+            activeEquipmentId = eqId;
+
+            const isRecepcion = currentMode === 'recepcion';
+
+            // Populate wizard header & Paso 1 fields dynamically
+            document.getElementById('wizard-header-order-label').textContent = isRecepcion
+                ? `ACTA DE RECEPCIÓN ${order.id}`
+                : `ACTA DE DESPACHO ${order.id}`;
+            document.getElementById('wizard-header-title').textContent = `${eq.code}-${eq.fullTitle}`;
+            document.getElementById('wizard-header-client').textContent = order.cliente;
+            document.getElementById('wizard-header-obra').textContent = order.obra;
+            document.getElementById('sig-client-subtitle').textContent = order.cliente;
+
+            document.getElementById('wizard-step1-desc').textContent = isRecepcion
+                ? 'Verifique los datos cargados automáticamente y complete la información de recepción.'
+                : 'Verifique los datos cargados automáticamente y complete la información de entrega.';
+            document.getElementById('label-lugar').innerHTML = `${isRecepcion ? 'Lugar de recepción' : 'Lugar de entrega'} <span class="text-[#CC0000]">*</span>`;
+            document.getElementById('label-fecha').innerHTML = `${isRecepcion ? 'Fecha de recepción' : 'Fecha de entrega'} <span class="text-[#CC0000]">*</span>`;
+            document.getElementById('label-horometro').innerHTML = `${isRecepcion ? 'Horómetro de recepción' : 'Horómetro de entrega'} <span class="text-[#CC0000]">*</span>`;
+
+            // Update legend title and checklist column headers for current mode
+            const legendTitle = document.querySelector('#condition-legend-title span');
+            if (legendTitle) {
+                legendTitle.textContent = isRecepcion
+                    ? 'Leyenda de Condición de Recepción (Toca un botón para seleccionar o deseleccionar)'
+                    : 'Leyenda de Condición de Entrega (Toca un botón para seleccionar o deseleccionar)';
+            }
+            document.querySelectorAll('.cond-col-header').forEach(th => {
+                th.textContent = isRecepcion ? 'RECEPCIÓN — CONDICIÓN' : 'ENTREGA — CONDICIÓN';
+            });
+
+            // Show/hide Recuperaciones section based on mode
+            const secRecup = document.getElementById('sec-recuperaciones');
+            if (secRecup) {
+                secRecup.classList.toggle('hidden', !isRecepcion);
+            }
+            if (isRecepcion) {
+                renderRecuperaciones();
+            }
+
+            // Update Paso 3 legal declaration & signature headers
+            document.getElementById('wizard-legal-title').textContent = isRecepcion
+                ? 'Declaración y Firmas de Recepción'
+                : 'Declaración y Firmas de Entrega';
+            document.getElementById('wizard-legal-text').textContent = isRecepcion
+                ? '"Encontrándose presentes, un representante autorizado por el ARRENDATARIO, y un representante del ARRENDADOR, RD RENTAL S.A.C. RUC: 20517668657, se hace constar por medio de la presente Acta, el estado y condición del equipo en el momento de la RECEPCIÓN en la fecha arriba indicada."'
+                : '"Encontrándose presentes, un representante autorizado por el ARRENDATARIO, y un representante del ARRENDADOR, RD RENTAL S.A.C. RUC: 20517668657, se hace constar por medio de la presente Acta, el estado y condición del equipo en el momento de la ENTREGA en la fecha arriba indicada."';
+            document.getElementById('sig-arrendador-title').textContent = isRecepcion
+                ? 'Arrendador en la Recepción'
+                : 'Arrendador en la Entrega';
+            document.getElementById('sig-arrendatario-title').textContent = isRecepcion
+                ? 'Arrendatario / Testigos / Transportista en la Recepción'
+                : 'Arrendatario / Testigos / Transportista en la Entrega';
+
+            document.getElementById('field-codigo').value = eq.code;
+            document.getElementById('field-equipo').value = eq.fullTitle;
+            document.getElementById('field-arrendatario').value = order.cliente;
+            document.getElementById('field-ruc').value = order.ruc;
+            document.getElementById('field-obra').value = order.obra;
+            document.getElementById('horometro-entrega').value = eq.hourMeterRaw;
+            updateCondicionInicialOptions(isRecepcion);
+
+            // Switch views
+            document.getElementById('view-equipment-list').classList.add('hidden');
+            document.getElementById('view-wizard').classList.remove('hidden');
+            document.getElementById('view-wizard').classList.add('flex');
+
+            visitedSteps.clear();
+            visitedSteps.add(1);
+            goToStep(1);
+        }
+
+        // Return to Equipment List View (View A)
+        function returnToEquipmentList() {
+            document.getElementById('view-wizard').classList.add('hidden');
+            document.getElementById('view-wizard').classList.remove('flex');
+            document.getElementById('view-equipment-list').classList.remove('hidden');
+            renderEquipmentTable();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render 3-Step Horizontal Stepper
+        function renderSteps() {
+            const container = document.getElementById('steps-container');
+            const activeSteps = getActiveSteps();
+            container.innerHTML = activeSteps.map(step => {
+                const isActive = step.num === currentStep;
+                const isCompleted = step.num < currentStep || (visitedSteps.has(step.num) && !isActive);
+
+                const boxClasses = isActive
+                    ? 'bg-[#111111] text-white border-b-4 border-[#CC0000] shadow-sm'
+                    : isCompleted
+                    ? 'bg-white text-[#111111] border border-gray-400 hover:bg-gray-50'
+                    : 'bg-white text-gray-500 border border-rd-border hover:bg-gray-50';
+
+                const badgeHtml = isCompleted && !isActive
+                    ? `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>`
+                    : `<i data-lucide="${step.icon}" class="w-4 h-4 shrink-0"></i>`;
+
+                return `
+                    <button
+                        type="button"
+                        onclick="goToStep(${step.num})"
+                        class="h-11 sm:h-12 px-2 sm:px-3 rounded-sm flex items-center justify-center gap-2 transition cursor-pointer ${boxClasses}"
+                    >
+                        ${badgeHtml}
+                        <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wide truncate hidden sm:inline">
+                            ${step.num}. ${step.title}
+                        </span>
+                        <span class="text-xs font-bold sm:hidden">
+                            Paso ${step.num}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            const activeStepObj = activeSteps.find(s => s.num === currentStep);
+            document.getElementById('step-subtitle').innerHTML = `
+                <span class="font-bold">Paso ${currentStep} de 3:</span>
+                <span class="font-semibold">${activeStepObj.title}</span>
+            `;
+
+            // Show live progress badge only on Paso 2
+            const progWrap = document.getElementById('global-progress-wrap');
+            const footerProgWrap = document.getElementById('footer-progress-wrap');
+            if (currentStep === 2) {
+                progWrap.classList.remove('hidden');
+                progWrap.classList.add('flex');
+                footerProgWrap.classList.remove('hidden');
+                footerProgWrap.classList.add('sm:flex');
+            } else {
+                progWrap.classList.add('hidden');
+                progWrap.classList.remove('flex');
+                footerProgWrap.classList.add('hidden');
+                footerProgWrap.classList.remove('sm:flex');
+            }
+
+            // Update Footer Buttons
+            const btnBack = document.getElementById('btn-back');
+            const btnContinue = document.getElementById('btn-continue');
+            const btnContinueLabel = document.getElementById('btn-continue-label');
+            const btnContinueIcon = document.getElementById('btn-continue-icon');
+
+            if (currentStep === 1) {
+                btnBack.textContent = 'CANCELAR';
+                btnContinueLabel.textContent = 'CONTINUAR';
+                btnContinueIcon.setAttribute('data-lucide', 'arrow-right');
+                btnContinue.className = 'px-5 sm:px-10 py-2.5 border-2 border-[#111111] bg-[#111111] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded hover:bg-black active:scale-[0.98] transition flex items-center gap-2';
+            } else if (currentStep === 2) {
+                btnBack.textContent = 'ATRÁS';
+                btnContinueLabel.textContent = 'CONTINUAR';
+                btnContinueIcon.setAttribute('data-lucide', 'arrow-right');
+                btnContinue.className = 'px-5 sm:px-10 py-2.5 border-2 border-[#111111] bg-[#111111] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded hover:bg-black active:scale-[0.98] transition flex items-center gap-2';
+            } else {
+                btnBack.textContent = 'ATRÁS';
+                btnContinueLabel.textContent = currentMode === 'recepcion' ? 'FINALIZAR Y GENERAR ACTA DE RECEPCIÓN' : 'FINALIZAR Y GENERAR ACTA';
+                btnContinueIcon.setAttribute('data-lucide', 'check-circle-2');
+                btnContinue.className = 'px-5 sm:px-8 py-2.5 border-2 border-[#CC0000] bg-[#CC0000] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded hover:bg-red-700 active:scale-[0.98] transition flex items-center gap-2';
+            }
+
+            lucide.createIcons();
+        }
+
+        // Switch visible step view
+        function goToStep(stepNum) {
+            currentStep = stepNum;
+            visitedSteps.add(stepNum);
+
+            document.getElementById('step-view-1').classList.toggle('hidden', stepNum !== 1);
+            document.getElementById('step-view-2').classList.toggle('hidden', stepNum !== 2);
+            document.getElementById('step-view-3').classList.toggle('hidden', stepNum !== 3);
+
+            renderSteps();
+            if (stepNum === 2) {
+                syncLegendStickyOffset();
+            }
+            if (stepNum === 3) {
+                resizeAllSignatureCanvases();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Update global and per-section progress counters
+        function updateProgress() {
+            const allGroups = document.querySelectorAll('.cond-group');
+            totalItems = allGroups.length;
+            let filledCount = 0;
+            allGroups.forEach(grp => {
+                if (grp.dataset.value && grp.dataset.value !== '') filledCount++;
+            });
+
+            document.getElementById('progress-badge').textContent = `${filledCount} / ${totalItems}`;
+            const footerProg = document.getElementById('footer-progress');
+            if (footerProg) footerProg.textContent = `${filledCount} / ${totalItems}`;
+
+            CHECKLIST_DATA.forEach(sec => {
+                const secGroups = document.querySelectorAll(`#${sec.id} .cond-group`);
+                const secTotal = secGroups.length;
+                let secFilled = 0;
+                secGroups.forEach(g => {
+                    if (g.dataset.value && g.dataset.value !== '') secFilled++;
+                });
+                const badge = document.getElementById(`badge-${sec.id}`);
+                if (badge) {
+                    badge.textContent = `${secFilled}/${secTotal}`;
+                    if (secTotal > 0 && secFilled === secTotal) {
+                        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200';
+                    } else {
+                        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600 border border-gray-200';
+                    }
+                }
+            });
+        }
+
+        // Helper to build the 5 direct condition buttons HTML
+        function buildConditionButtons(labelDesc) {
+            return CONDITION_OPTIONS.map(opt => `
+                <button
+                    type="button"
+                    data-cond="${opt.value}"
+                    aria-pressed="false"
+                    title="${opt.title}"
+                    aria-label="${labelDesc}: ${opt.title}"
+                    onclick="selectCondition(this, '${opt.value}', '${opt.activeClass}')"
+                    class="cond-btn w-9 h-9 sm:w-10 sm:h-10 rounded-md font-bold text-sm flex items-center justify-center shrink-0"
+                >
+                    ${opt.symbol}
+                </button>
+            `).join('');
+        }
+
+        // Add a new custom editable row to "8. OTROS"
+        function addCustomOtherRow() {
+            const tbody = document.getElementById('tbody-sec-8');
+            if (!tbody) return;
+            const emptyState = document.getElementById('empty-state-sec-8');
+            if (emptyState) emptyState.classList.add('hidden');
+
+            customItemCounter++;
+            const rowId = `custom-other-row-${customItemCounter}`;
+            const tr = document.createElement('tr');
+            tr.id = rowId;
+            tr.className = 'border-t border-gray-200 hover:bg-gray-50/80 transition bg-amber-50/20';
+            tr.innerHTML = `
+                <td class="py-2.5 px-2 sm:px-3 w-14 sm:w-20 align-middle">
+                    <input
+                        type="text"
+                        value="1"
+                        placeholder="Cd"
+                        aria-label="Cantidad del ítem adicional"
+                        class="w-full text-center border border-gray-300 rounded px-1.5 py-1.5 text-xs sm:text-sm font-semibold text-[#111111] bg-white focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111]"
+                    />
+                </td>
+                <td class="py-2.5 px-2 sm:px-3 align-middle">
+                    <input
+                        type="text"
+                        value=""
+                        placeholder="Ej. Kit antiderrame, Extintor 6KG, Bandeja..."
+                        aria-label="Descripción del ítem entregado"
+                        class="w-full border border-gray-300 rounded px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#111111] bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111]"
+                    />
+                </td>
+                <td class="py-2.5 px-2 sm:px-3 w-[225px] sm:w-[255px] align-middle">
+                    <div class="cond-group flex items-center justify-center sm:justify-end gap-1.5" data-value="">
+                        ${buildConditionButtons('Ítem adicional')}
+                    </div>
+                </td>
+                <td class="py-2.5 px-2 w-10 text-center align-middle">
+                    <button
+                        type="button"
+                        onclick="removeCustomOtherRow('${rowId}')"
+                        title="Eliminar ítem"
+                        aria-label="Eliminar ítem"
+                        class="p-1.5 text-gray-400 hover:text-[#DC2626] hover:bg-red-50 rounded transition"
+                    >
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+            lucide.createIcons();
+            updateProgress();
+            const input = tr.querySelector('input[placeholder^="Ej."]');
+            if (input) input.focus();
+            showToast('Se agregó un nuevo ítem en "8. OTROS"', 'info');
+        }
+
+        // Remove a custom added row from "8. OTROS"
+        function removeCustomOtherRow(rowId) {
+            const row = document.getElementById(rowId);
+            if (row) {
+                row.remove();
+                const tbody = document.getElementById('tbody-sec-8');
+                const emptyState = document.getElementById('empty-state-sec-8');
+                if (tbody && emptyState && tbody.querySelectorAll('tr').length === 0) {
+                    emptyState.classList.remove('hidden');
+                }
+                updateProgress();
+                showToast('Ítem eliminado de "8. OTROS"', 'info');
+            }
+        }
+
+        // Select or deselect condition button
+        function selectCondition(btn, value, activeClass) {
+            const group = btn.closest('.cond-group');
+            const currentVal = group.dataset.value;
+            const buttons = group.querySelectorAll('.cond-btn');
+
+            buttons.forEach(b => {
+                b.classList.remove('active-ok', 'active-obs', 'active-test', 'active-rep', 'active-na');
+                b.setAttribute('aria-pressed', 'false');
+            });
+
+            if (currentVal === value) {
+                group.dataset.value = '';
+            } else {
+                group.dataset.value = value;
+                btn.classList.add(activeClass);
+                btn.setAttribute('aria-pressed', 'true');
+            }
+            updateProgress();
+        }
+
+        // Quick action: mark all items in a section as "✓ Bien"
+        function markSectionAsGood(sectionId, event) {
+            event.stopPropagation();
+            const groups = document.querySelectorAll(`#${sectionId} .cond-group`);
+            groups.forEach(group => {
+                group.dataset.value = 'bien';
+                const buttons = group.querySelectorAll('.cond-btn');
+                buttons.forEach(b => {
+                    b.classList.remove('active-ok', 'active-obs', 'active-test', 'active-rep', 'active-na');
+                    b.setAttribute('aria-pressed', 'false');
+                    if (b.dataset.cond === 'bien') {
+                        b.classList.add('active-ok');
+                        b.setAttribute('aria-pressed', 'true');
+                    }
+                });
+            });
+            updateProgress();
+            const sec = CHECKLIST_DATA.find(s => s.id === sectionId);
+            showToast(`"${sec.title}" marcada como ✓ Bien`, 'success');
+        }
+
+        // Toggle single section accordion
+        function toggleSection(sectionId) {
+            const body = document.getElementById(`body-${sectionId}`);
+            const chevron = document.getElementById(`chevron-${sectionId}`);
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+            } else {
+                body.classList.add('hidden');
+                chevron.style.transform = 'rotate(-90deg)';
+            }
+        }
+
+        // Render all 8 checklist sections
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            totalItems = 0;
+
+            container.innerHTML = CHECKLIST_DATA.map(sec => {
+                const isOtros = sec.id === 'sec-8';
+                totalItems += sec.items.length;
+
+                const rowsHtml = sec.items.map(item => `
+                    <tr class="border-t border-gray-200 hover:bg-gray-50/80 transition">
+                        <td class="py-2.5 px-2 sm:px-3 w-14 sm:w-20 align-middle">
+                            <input
+                                type="text"
+                                value="${item.cd}"
+                                aria-label="Cantidad de ${item.desc}"
+                                class="w-full text-center border border-gray-300 rounded px-1.5 py-1.5 text-xs sm:text-sm font-semibold text-[#111111] bg-white focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111]"
+                            />
+                        </td>
+                        <td class="py-2.5 px-2 sm:px-3 align-middle text-xs sm:text-sm font-medium text-[#111111] leading-snug">
+                            ${item.desc}
+                        </td>
+                        <td class="py-2.5 px-2 sm:px-3 w-[225px] sm:w-[255px] align-middle">
+                            <div class="cond-group flex items-center justify-center sm:justify-end gap-1.5" data-value="">
+                                ${buildConditionButtons(item.desc)}
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+
+                const markAllBtn = !isOtros
+                    ? `<button
+                            type="button"
+                            onclick="markSectionAsGood('${sec.id}', event)"
+                            class="text-[11px] sm:text-xs font-bold bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 rounded px-2.5 py-1.5 flex items-center gap-1.5 shadow-sm active:scale-95 transition"
+                        >
+                            <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
+                            <span>Marcar todo como ✓</span>
+                        </button>`
+                    : '';
+
+                const otrosFooterHtml = isOtros
+                    ? `<div id="empty-state-sec-8" class="px-4 py-6 text-center bg-white border-t border-gray-200">
+                            <p class="text-xs sm:text-sm text-gray-500 font-medium">
+                                No se han agregado ítems adicionales. Haz clic en "+ Agregar ítem" para registrar uno.
+                            </p>
+                        </div>
+                        <div class="p-3 sm:px-5 bg-rd-surface border-t border-gray-200 flex flex-wrap items-center justify-end gap-2">
+                            <button
+                                type="button"
+                                onclick="addCustomOtherRow()"
+                                class="text-xs sm:text-sm font-bold bg-[#111111] hover:bg-black text-white px-4 py-2 rounded flex items-center gap-1.5 shadow-sm active:scale-95 transition"
+                            >
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>+ Agregar ítem</span>
+                            </button>
+                        </div>`
+                    : '';
+
+                return `
+                    <section id="${sec.id}" class="bg-white border border-rd-border rounded-lg overflow-hidden shadow-sm">
+                        <div
+                            onclick="toggleSection('${sec.id}')"
+                            class="bg-rd-surface hover:bg-[#EAE6DC] px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none transition border-b border-rd-border"
+                        >
+                            <div class="flex items-center gap-2.5">
+                                <i id="chevron-${sec.id}" data-lucide="chevron-down" class="w-5 h-5 text-[#111111] transition-transform duration-200"></i>
+                                <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#111111]">
+                                    ${sec.title}
+                                </h3>
+                                <span id="badge-${sec.id}" class="text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600 border border-gray-200">
+                                    0/${sec.items.length}
+                                </span>
+                            </div>
+                            ${markAllBtn}
+                        </div>
+
+                        <div id="body-${sec.id}" class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse min-w-[500px]">
+                                <thead>
+                                    <tr class="bg-gray-100 text-[11px] uppercase tracking-wider text-gray-500 font-bold">
+                                        <th class="py-2 px-2 sm:px-3 text-center w-14 sm:w-20">Cd</th>
+                                        <th class="py-2 px-2 sm:px-3">${isOtros ? 'Descripción / Qué se entrega' : 'Descripción'}</th>
+                                        <th class="cond-col-header py-2 px-2 sm:px-3 text-center sm:text-right w-[225px] sm:w-[255px]">${currentMode === 'recepcion' ? 'RECEPCIÓN — CONDICIÓN' : 'ENTREGA — CONDICIÓN'}</th>
+                                        ${isOtros ? '<th class="py-2 px-2 w-10"></th>' : ''}
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-${sec.id}">
+                                    ${rowsHtml}
+                                </tbody>
+                            </table>
+                            ${otrosFooterHtml}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            updateProgress();
+        }
+
+        // Signature Canvas Setup (Mouse + Touch)
+        function setupSignatureCanvas(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+
+            function getPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: clientX - rect.left,
+                    y: clientY - rect.top
+                };
+            }
+
+            function startDraw(e) {
+                e.preventDefault();
+                sigPads[canvasId].drawing = true;
+                sigPads[canvasId].hasInk = true;
+                const hint = document.getElementById(`hint-${canvasId}`);
+                if (hint) hint.classList.add('hidden');
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+            }
+
+            function moveDraw(e) {
+                if (!sigPads[canvasId].drawing) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                ctx.lineWidth = 2.2;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.strokeStyle = '#111111';
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            }
+
+            function endDraw() {
+                sigPads[canvasId].drawing = false;
+            }
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            window.addEventListener('touchend', endDraw);
+        }
+
+        function resizeAllSignatureCanvases() {
+            Object.keys(sigPads).forEach(canvasId => {
+                const canvas = document.getElementById(canvasId);
+                if (!canvas) return;
+                const rect = canvas.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+
+                let dataUrl = null;
+                if (sigPads[canvasId].hasInk) {
+                    dataUrl = canvas.toDataURL();
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                const ctx = canvas.getContext('2d');
+                ctx.scale(dpr, dpr);
+
+                if (dataUrl) {
+                    const img = new Image();
+                    img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+                    img.src = dataUrl;
+                }
+            });
+        }
+
+        function clearSignature(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            sigPads[canvasId].hasInk = false;
+            const hint = document.getElementById(`hint-${canvasId}`);
+            if (hint) hint.classList.remove('hidden');
+            showToast('Firma eliminada', 'info');
+        }
+
+        // Dynamic Recuperaciones Handlers (stored per order + equipment)
+        function getRecuperacionesKey() {
+            return `${activeOrderId}::${activeEquipmentId}`;
+        }
+
+        function getRecuperacionesList() {
+            const key = getRecuperacionesKey();
+            if (!recuperacionesByEquipment[key]) {
+                recuperacionesByEquipment[key] = [];
+            }
+            return recuperacionesByEquipment[key];
+        }
+
+        function renderRecuperaciones() {
+            const list = getRecuperacionesList();
+            const tbody = document.getElementById('tbody-sec-recuperaciones');
+            const emptyState = document.getElementById('empty-state-sec-recuperaciones');
+            const badge = document.getElementById('badge-sec-recuperaciones');
+            if (!tbody || !emptyState || !badge) return;
+
+            tbody.innerHTML = list.map(item => `
+                <tr id="${item.id}" class="border-t border-gray-200 hover:bg-gray-50/80 transition bg-blue-50/20">
+                    <td class="py-2.5 px-2 sm:px-3 align-middle">
+                        <input
+                            type="text"
+                            value="${escapeAttr(item.nombre)}"
+                            oninput="updateRecuperacionField('${item.id}', 'nombre', this.value)"
+                            placeholder="Ej. Cable de poder 15m"
+                            aria-label="Nombre del ítem"
+                            class="w-full border border-gray-300 rounded px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#111111] bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111]"
+                        />
+                    </td>
+                    <td class="py-2.5 px-2 sm:px-3 w-24 align-middle">
+                        <input
+                            type="number"
+                            min="1"
+                            step="1"
+                            value="${escapeAttr(item.cantidad)}"
+                            oninput="updateRecuperacionField('${item.id}', 'cantidad', this.value)"
+                            placeholder="1"
+                            aria-label="Cantidad"
+                            class="w-full text-center border border-gray-300 rounded px-1.5 py-1.5 text-xs sm:text-sm font-semibold text-[#111111] bg-white focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111]"
+                        />
+                    </td>
+                    <td class="py-2.5 px-2 sm:px-3 align-middle">
+                        <input
+                            type="text"
+                            value="${escapeAttr(item.descripcion)}"
+                            oninput="updateRecuperacionField('${item.id}', 'descripcion', this.value)"
+                            placeholder="Detalle de la recuperación o estado del componente..."
+                            aria-label="Descripción"
+                            class="w-full border border-gray-300 rounded px-2.5 py-1.5 text-xs sm:text-sm font-medium text-[#111111] bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#111111] focus:border-[#111111]"
+                        />
+                    </td>
+                    <td class="py-2.5 px-2 w-10 text-center align-middle">
+                        <button
+                            type="button"
+                            onclick="removeRecuperacionRow('${item.id}')"
+                            title="Eliminar ítem"
+                            aria-label="Eliminar ítem"
+                            class="p-1.5 text-gray-400 hover:text-[#DC2626] hover:bg-red-50 rounded transition"
+                        >
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            emptyState.classList.toggle('hidden', list.length > 0);
+            badge.textContent = list.length === 1 ? '1 ítem' : `${list.length} ítems`;
+            badge.className = list.length > 0
+                ? 'text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200'
+                : 'text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600 border border-gray-200';
+            lucide.createIcons();
+        }
+
+        function escapeAttr(val) {
+            return String(val == null ? '' : val)
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function addRecuperacionRow() {
+            const list = getRecuperacionesList();
+            recuperacionCounter++;
+            const newId = `recup-row-${recuperacionCounter}`;
+            list.push({ id: newId, nombre: '', cantidad: '1', descripcion: '' });
+            renderRecuperaciones();
+            const row = document.getElementById(newId);
+            if (row) {
+                const firstInput = row.querySelector('input[type="text"]');
+                if (firstInput) firstInput.focus();
+            }
+            showToast('Se agregó un nuevo ítem en "Recuperaciones"', 'info');
+        }
+
+        function updateRecuperacionField(rowId, field, value) {
+            const list = getRecuperacionesList();
+            const item = list.find(i => i.id === rowId);
+            if (item) {
+                item[field] = value;
+            }
+        }
+
+        function removeRecuperacionRow(rowId) {
+            const key = getRecuperacionesKey();
+            if (!recuperacionesByEquipment[key]) return;
+            recuperacionesByEquipment[key] = recuperacionesByEquipment[key].filter(i => i.id !== rowId);
+            renderRecuperaciones();
+            showToast('Ítem eliminado de "Recuperaciones"', 'info');
+        }
+
+        // Finalize Acta: Mark equipment as ACTA GENERADA (despacho or recepcion) and return to menu
+        function finalizeActa() {
+            const equipmentList = getActiveEquipmentList();
+            const eq = equipmentList.find(e => e.id === activeEquipmentId);
+            if (eq) {
+                if (currentMode === 'recepcion') {
+                    eq.receptionStatus = 'ACTA GENERADA';
+                    returnToEquipmentList();
+                    showToast(`Acta de recepción generada exitosamente para ${eq.code}`, 'success');
+                } else {
+                    eq.status = 'ACTA GENERADA';
+                    returnToEquipmentList();
+                    showToast(`Acta de despacho generada exitosamente para ${eq.code}`, 'success');
+                }
+            } else {
+                returnToEquipmentList();
+            }
+        }
+
+        // Toggle all sections expand/collapse
+        document.getElementById('toggle-all-btn').addEventListener('click', function () {
+            allExpanded = !allExpanded;
+            const sectionIds = CHECKLIST_DATA.map(sec => sec.id);
+            if (currentMode === 'recepcion') {
+                sectionIds.push('sec-recuperaciones');
+            }
+            sectionIds.forEach(secId => {
+                const body = document.getElementById(`body-${secId}`);
+                const chevron = document.getElementById(`chevron-${secId}`);
+                if (!body || !chevron) return;
+                if (allExpanded) {
+                    body.classList.remove('hidden');
+                    chevron.style.transform = 'rotate(0deg)';
+                } else {
+                    body.classList.add('hidden');
+                    chevron.style.transform = 'rotate(-90deg)';
+                }
+            });
+            this.textContent = allExpanded ? 'Contraer todas las secciones' : 'Expandir todas las secciones';
+        });
+
+        // Navigation Footer Buttons
+        document.getElementById('btn-back').addEventListener('click', () => {
+            if (currentStep === 1) {
+                returnToEquipmentList();
+            } else {
+                goToStep(currentStep - 1);
+            }
+        });
+
+        document.getElementById('btn-continue').addEventListener('click', () => {
+            if (currentStep === 1) {
+                goToStep(2);
+            } else if (currentStep === 2) {
+                goToStep(3);
+            } else {
+                finalizeActa();
+            }
+        });
+
+        function updateCondicionInicialOptions(isRecepcion) {
+            const select = document.getElementById('condicion-inicial');
+            const otroWrap = document.getElementById('condicion-otro-wrap');
+            const otroInput = document.getElementById('condicion-otro-texto');
+            if (!select) return;
+
+            if (isRecepcion) {
+                select.innerHTML = `
+                    <option value="" disabled selected hidden>Seleccione la condición del equipo</option>
+                    <option value="Operativo">Operativo</option>
+                    <option value="Operativo con observaciones">Operativo con observaciones</option>
+                    <option value="Inoperativo">Inoperativo</option>
+                `;
+            } else {
+                select.innerHTML = `
+                    <option value="" disabled selected hidden>Seleccione la condición del equipo</option>
+                    <option value="Operativo">Operativo</option>
+                    <option value="Operativo con observación">Operativo con observación</option>
+                    <option value="Otro">Otro</option>
+                `;
+            }
+            if (otroWrap) otroWrap.classList.add('hidden');
+            if (otroInput) otroInput.value = '';
+        }
+
+        function handleCondicionInicialChange() {
+            const select = document.getElementById('condicion-inicial');
+            const otroWrap = document.getElementById('condicion-otro-wrap');
+            const otroInput = document.getElementById('condicion-otro-texto');
+            if (!select || !otroWrap) return;
+
+            const showOtro = select.value === 'Otro';
+            otroWrap.classList.toggle('hidden', !showOtro);
+            if (showOtro && otroInput) {
+                otroInput.focus();
+            } else if (otroInput) {
+                otroInput.value = '';
+            }
+        }
+
+        function syncLegendStickyOffset() {
+            const nav = document.getElementById('wizard-stepper-nav');
+            const legend = document.getElementById('condition-legend-card');
+            if (!nav || !legend) return;
+            const navHeight = Math.ceil(nav.getBoundingClientRect().height);
+            if (navHeight > 0) {
+                legend.style.top = `${navHeight}px`;
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('view-wizard').classList.contains('hidden')) {
+                if (currentStep === 2) {
+                    syncLegendStickyOffset();
+                }
+                if (currentStep === 3) {
+                    resizeAllSignatureCanvases();
+                }
+            }
+        });
+
+        // Dismiss context menu on outside click, scroll, or Escape
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('orders-context-menu');
+            if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target)) {
+                hideOrdersContextMenu();
+            }
+        });
+        window.addEventListener('scroll', hideOrdersContextMenu, true);
+        window.addEventListener('resize', hideOrdersContextMenu);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                hideOrdersContextMenu();
+                closeReceiveOrderModal();
+                closeCloseOrderModal();
+            }
+        });
+
+        // Initialize on DOM load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderOrdersTable();
+            renderEquipmentTable();
+            renderChecklist();
+            renderSteps();
+            setupSignatureCanvas('sig-arrendador');
+            setupSignatureCanvas('sig-arrendatario');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
